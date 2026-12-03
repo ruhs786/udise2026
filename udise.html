@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RANIGANJ URDU HIGH SCHOOL (H.S)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Print Styles */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+            }
+            .print-shadow-none {
+                box-shadow: none !important;
+                border: 1px solid #e2e8f0 !important;
+            }
+            table {
+                font-size: 11px !important;
+            }
+            th, td {
+                padding: 6px 8px !important;
+            }
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Top Administrative Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-indigo-600 text-white p-2.5 rounded-xl shadow-sm flex-shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">RANIGANJ URDU HIGH SCHOOL (H.S)</h1>
+                        <p class="text-xs sm:text-sm text-slate-500">Academic Database &bull; Instant PEN, Contact & Class Lookup</p>
+                    </div>
+                </div>
+
+                <!-- Utility Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <label for="csvUploadInput" class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition shadow-xs">
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                        </svg>
+                        <span>Upload CSV</span>
+                        <input type="file" id="csvUploadInput" accept=".csv" class="hidden">
+                    </label>
+
+                    <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition shadow-xs">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                        </svg>
+                        <span>Export Filtered CSV</span>
+                    </button>
+
+                    <button id="printBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition shadow-xs">
+                        <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Print</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- KPI Summary Cards -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <!-- Total Students -->
+            <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs print-shadow-none flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Students</p>
+                    <p id="kpiTotalStudents" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">599</p>
+                    <p class="text-xs text-slate-400 mt-1">Enrolled records</p>
+                </div>
+                <div class="p-3 bg-indigo-50 text-indigo-600 rounded-xl hidden sm:block">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Total Classes -->
+            <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs print-shadow-none flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Total Classes</p>
+                    <p id="kpiTotalClasses" class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">8</p>
+                    <p id="kpiClassRange" class="text-xs text-slate-500 mt-1">Classes V to XII</p>
+                </div>
+                <div class="p-3 bg-emerald-50 text-emerald-600 rounded-xl hidden sm:block">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Filtered Results -->
+            <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs print-shadow-none flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Filtered Results</p>
+                    <p id="kpiFilteredCount" class="text-2xl sm:text-3xl font-bold text-indigo-600 mt-1">599</p>
+                    <p id="kpiFilteredPercent" class="text-xs text-slate-500 mt-1">100% of records</p>
+                </div>
+                <div class="p-3 bg-sky-50 text-sky-600 rounded-xl hidden sm:block">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Missing Mobile Numbers -->
+            <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs print-shadow-none flex items-center justify-between">
+                <div>
+                    <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Missing Mobile</p>
+                    <p id="kpiMissingMobile" class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1">24</p>
+                    <p class="text-xs text-slate-500 mt-1">Needs contact update</p>
+                </div>
+                <div class="p-3 bg-amber-50 text-amber-600 rounded-xl hidden sm:block">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Controls Bar -->
+        <section class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-xs space-y-4 no-print">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4">
+                <!-- Search Bar -->
+                <div class="md:col-span-6 lg:col-span-6 relative">
+                    <label for="searchInput" class="block text-xs font-semibold text-slate-600 mb-1">Instant Search</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none">
+                            <svg class="h-4 w-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                        <input
+                            type="text"
+                            id="searchInput"
+                            placeholder="Search Student Name, Father Name, PEN, Mobile, or DOB..."
+                            class="block w-full pl-10 pr-16 py-2.5 text-sm bg-slate-50 border border-slate-300 rounded-lg text-slate-900 placeholder-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+                            autocomplete="off"
+                        >
+                        <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center gap-1.5">
+                            <button
+                                type="button"
+                                id="clearSearchBtn"
+                                title="Clear search"
+                                class="hidden p-1 text-slate-400 hover:text-slate-600 hover:bg-slate-200 rounded-md transition"
+                            >
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                            <kbd id="shortcutBadge" class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-xs font-mono font-medium text-slate-400 bg-white border border-slate-200 rounded">/</kbd>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Class Dropdown -->
+                <div class="md:col-span-3 lg:col-span-2">
+                    <label for="classFilter" class="block text-xs font-semibold text-slate-600 mb-1">Class</label>
+                    <select id="classFilter" class="block w-full py-2.5 px-3 text-sm bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        <option value="">All Classes</option>
+                        <option value="V">Class V</option>
+                        <option value="VI">Class VI</option>
+                        <option value="VII">Class VII</option>
+                        <option value="VIII">Class VIII</option>
+                        <option value="IX">Class IX</option>
+                        <option value="X">Class X</option>
+                        <option value="XI">Class XI</option>
+                        <option value="XII">Class XII</option>
+                    </select>
+                </div>
+
+                <!-- Section Dropdown -->
+                <div class="md:col-span-3 lg:col-span-2">
+                    <label for="secFilter" class="block text-xs font-semibold text-slate-600 mb-1">Section</label>
+                    <select id="secFilter" class="block w-full py-2.5 px-3 text-sm bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        <option value="">All Sections</option>
+                        <option value="A">Section A</option>
+                        <option value="B">Section B</option>
+                        <option value="C">Section C</option>
+                    </select>
+                </div>
+
+                <!-- Rows Per Page -->
+                <div class="md:col-span-12 lg:col-span-2">
+                    <label for="rowsPerPage" class="block text-xs font-semibold text-slate-600 mb-1">Rows / Page</label>
+                    <select id="rowsPerPage" class="block w-full py-2.5 px-3 text-sm bg-slate-50 border border-slate-300 rounded-lg text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition">
+                        <option value="25" selected>25 rows</option>
+                        <option value="50">50 rows</option>
+                        <option value="100">100 rows</option>
+                        <option value="all">All rows</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Secondary Filter Bar: Missing Mobile Toggle + Reset -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+                <div class="flex flex-wrap items-center gap-3">
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none bg-amber-50/70 hover:bg-amber-50 border border-amber-200/80 px-3 py-1.5 rounded-lg transition">
+                        <input type="checkbox" id="missingMobileToggle" class="w-4 h-4 text-amber-600 bg-white border-slate-300 rounded focus:ring-amber-500">
+                        <span class="text-xs sm:text-sm font-medium text-amber-900">Missing Mobile Only</span>
+                    </label>
+
+                    <span id="activeDatasetBadge" class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">
+                        Dataset: Default Master List (599)
+                    </span>
+                </div>
+
+                <button
+                    type="button"
+                    id="resetFiltersBtn"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 rounded-lg transition"
+                >
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    <span>Reset Filters</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Data Table & Responsive Card Section -->
+        <section class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden print-shadow-none">
+            <!-- Top Pagination / Status Bar -->
+            <div class="px-4 py-3 bg-slate-50/80 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs sm:text-sm text-slate-600">
+                <div id="tableStatusText" class="font-medium">
+                    Showing <span class="text-slate-900 font-semibold">1–25</span> of <span class="text-slate-900 font-semibold">599</span> students
+                </div>
+                <div class="text-xs text-slate-500 no-print">
+                    Click any row to view full student profile &bull; Click headers to sort
+                </div>
+            </div>
+
+            <!-- Desktop Table View -->
+            <div class="hidden md:block overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider select-none">
+                            <th scope="col" data-sort="Sl. No." class="sortable-th py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition w-20">
+                                <div class="flex items-center gap-1">
+                                    <span>Sl.</span>
+                                    <span class="sort-icon text-slate-400">↕</span>
+                                </div>
+                            </th>
+                            <th scope="col" data-sort="Student Name" class="sortable-th py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition">
+                                <div class="flex items-center gap-1">
+                                    <span>Student Name</span>
+                                    <span class="sort-icon text-slate-400">↕</span>
+                                </div>
+                            </th>
+                            <th scope="col" data-sort="Father Name" class="sortable-th py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition">
+                                <div class="flex items-center gap-1">
+                                    <span>Father Name</span>
+                                    <span class="sort-icon text-slate-400">↕</span>
+                                </div>
+                            </th>
+                            <th scope="col" class="py-3.5 px-4">
+                                <span>PEN</span>
+                            </th>
+                            <th scope="col" data-sort="DOB" class="sortable-th py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition">
+                                <div class="flex items-center gap-1">
+                                    <span>DOB</span>
+                                    <span class="sort-icon text-slate-400">↕</span>
+                                </div>
+                            </th>
+                            <th scope="col" class="py-3.5 px-4">
+                                <span>Mobile</span>
+                            </th>
+                            <th scope="col" data-sort="CLASS" class="sortable-th py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition w-24 text-center">
+                                <div class="flex items-center justify-center gap-1">
+                                    <span>Class</span>
+                                    <span class="sort-icon text-slate-400">↕</span>
+                                </div>
+                            </th>
+                            <th scope="col" data-sort="SEC" class="sortable-th py-3.5 px-4 cursor-pointer hover:bg-slate-100 hover:text-indigo-600 transition w-20 text-center">
+                                <div class="flex items-center justify-center gap-1">
+                                    <span>Sec</span>
+                                    <span class="sort-icon text-slate-400">↕</span>
+                                </div>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody id="desktopTableBody" class="divide-y divide-slate-100 text-sm">
+                        <!-- Rows injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Card View -->
+            <div id="mobileCardsContainer" class="md:hidden divide-y divide-slate-200">
+                <!-- Cards injected via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden py-16 px-4 text-center">
+                <div class="mx-auto w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-3">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <h3 class="text-base font-semibold text-slate-900">No matching students found</h3>
+                <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Try adjusting your search query, clearing class/section filters, or toggling off "Missing Mobile Only".</p>
+                <button type="button" id="emptyResetBtn" class="mt-4 inline-flex items-center px-4 py-2 text-sm font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg transition">
+                    Reset All Filters
+                </button>
+            </div>
+
+            <!-- Bottom Pagination Bar -->
+            <div id="paginationFooter" class="px-4 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 no-print">
+                <div class="text-xs text-slate-500">
+                    Page <span id="currentPageLabel" class="font-semibold text-slate-800">1</span> of <span id="totalPagesLabel" class="font-semibold text-slate-800">24</span>
+                </div>
+                <div class="flex items-center gap-1.5" id="paginationControls">
+                    <!-- Pagination buttons injected via JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Student Detail Modal -->
+    <div id="studentModal" class="fixed inset-0 z-50 hidden overflow-y-auto" aria-labelledby="modalTitle" role="dialog" aria-modal="true">
+        <div class="flex items-center justify-center min-h-screen px-4 pt-4 pb-20 text-center sm:p-0">
+            <!-- Backdrop -->
+            <div id="modalBackdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity"></div>
+
+            <!-- Modal Panel -->
+            <div class="relative inline-block align-bottom bg-white rounded-2xl text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg w-full border border-slate-200">
+                <div class="bg-indigo-600 px-6 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5 text-white">
+                        <span class="p-1.5 bg-white/15 rounded-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                            </svg>
+                        </span>
+                        <h3 id="modalTitle" class="text-lg font-semibold">Student Record Details</h3>
+                    </div>
+                    <button type="button" id="closeModalBtn" class="text-indigo-100 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="px-6 py-5 space-y-4">
+                    <!-- Student Name Header -->
+                    <div class="pb-3 border-b border-slate-100 flex items-start justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Student Full Name</p>
+                            <h4 id="modalStudentName" class="text-xl font-bold text-slate-900 mt-0.5">---</h4>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-shrink-0">
+                            <span id="modalClassBadge" class="px-2.5 py-1 text-xs font-bold rounded-md bg-indigo-100 text-indigo-800">CLASS -</span>
+                            <span id="modalSecBadge" class="px-2.5 py-1 text-xs font-bold rounded-md bg-slate-100 text-slate-800">SEC -</span>
+                        </div>
+                    </div>
+
+                    <!-- Info Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-xs font-medium text-slate-500">Father's Name</p>
+                            <p id="modalFatherName" class="text-sm font-semibold text-slate-900 mt-0.5">---</p>
+                        </div>
+
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-xs font-medium text-slate-500">Date of Birth (DOB)</p>
+                            <p id="modalDob" class="text-sm font-semibold text-slate-900 mt-0.5">---</p>
+                        </div>
+
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-xs font-medium text-slate-500">Class Roll / Sl. No.</p>
+                            <p id="modalSlNo" class="text-sm font-semibold text-slate-900 mt-0.5">---</p>
+                        </div>
+
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                            <p class="text-xs font-medium text-slate-500">Record Index</p>
+                            <p id="modalGlobalIndex" class="text-sm font-semibold text-slate-900 mt-0.5">---</p>
+                        </div>
+                    </div>
+
+                    <!-- PEN Box with Copy -->
+                    <div class="bg-indigo-50/60 p-3.5 rounded-xl border border-indigo-100 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-semibold text-indigo-900 uppercase tracking-wider">Permanent Education Number (PEN)</p>
+                            <p id="modalPen" class="text-base font-mono font-bold text-indigo-700 mt-0.5">---</p>
+                        </div>
+                        <button type="button" id="modalCopyPenBtn" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-lg hover:bg-indigo-50 transition shadow-2xs">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Copy PEN</span>
+                        </button>
+                    </div>
+
+                    <!-- Mobile Box with Call & Copy -->
+                    <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Registered Mobile Number</p>
+                            <div id="modalMobileContainer" class="mt-0.5">
+                                <!-- Injected dynamically -->
+                            </div>
+                        </div>
+                        <div id="modalMobileActions" class="flex items-center gap-2">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 px-6 py-3.5 border-t border-slate-200 flex justify-end">
+                    <button type="button" id="modalDoneBtn" class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 text-sm font-medium border border-slate-700">
+            <svg class="w-4 h-4 text-emerald-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+            </svg>
+            <span id="toastMessage">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <!-- Embedded Master Dataset & Application Logic -->
+    <script>
+        /**
+         * Complete Master Dataset of 599 Student Records
+         */
+        const STUDENT_DATA = [
+            {"Sl. No.":"1","Student Name":"AAQUIB ZAHEDI","Father Name":"INTIKHAB KHALIKE","PEN":"21792441623","DOB":"04-04-2015","Mobile":"8927397411","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"2","Student Name":"AARAB KHAN","Father Name":"MD MERAJ KHAN","PEN":"21793090166","DOB":"20-04-2015","Mobile":"9134652355","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"3","Student Name":"AJMAT RAHMAN","Father Name":"MD FIROZ","PEN":"21796123744","DOB":"18-04-2015","Mobile":"8597291491","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"4","Student Name":"ALMAS TABISH","Father Name":"NAJMUL ISLAM","PEN":"21798299419","DOB":"24-04-2015","Mobile":"8617444912","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"5","Student Name":"ANAS ABBAS","Father Name":"MD ABBAS ALI","PEN":"21797863674","DOB":"13-08-2015","Mobile":"9382045405","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"6","Student Name":"ARSHAD KHAN","Father Name":"TABREZ KHAN","PEN":"21587657725","DOB":"03-03-2016","Mobile":"9144238779","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"7","Student Name":"EBRAHIM KHAN","Father Name":"MD AKBAR KHAN","PEN":"21791946756","DOB":"29-05-2016","Mobile":"8906197309","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"8","Student Name":"HASAN KHAN","Father Name":"MD SABIR KHAN","PEN":"21797150421","DOB":"10-12-2015","Mobile":"9910509242","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"9","Student Name":"HUZAIFA HAIDER","Father Name":"MD HAIDER","PEN":"21770688619","DOB":"20-10-2015","Mobile":"7063160428","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"10","Student Name":"KHALIL UR RAHMAN","Father Name":"MOHAMMAD NIZAMUDDIN","PEN":"23870521500","DOB":"31-12-2015","Mobile":"8298241232","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"11","Student Name":"MD ALI FAISAL","Father Name":"MD NAIM","PEN":"21788782369","DOB":"27-05-2015","Mobile":"9832507375","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"12","Student Name":"MD ASHRAF MANSURI","Father Name":"SELIMUDDIN","PEN":"21786857058","DOB":"30-11-2014","Mobile":"6295836269","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"13","Student Name":"MD IBRAHIM ANIS","Father Name":"MD ASIF","PEN":"23761461243","DOB":"11-05-2015","Mobile":"7362904652","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"14","Student Name":"MD RAUNAK ALAM","Father Name":"MD HAIDAR ALAM","PEN":"21666717159","DOB":"23-11-2015","Mobile":"7718456178","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"15","Student Name":"MD SANZAR","Father Name":"MD SHAMIM","PEN":"21761018103","DOB":"29-04-2015","Mobile":"8609869958","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"16","Student Name":"MD SIBTAIN RAZA ALI","Father Name":"MD REYAZ KHAN","PEN":"21793992037","DOB":"28-03-2016","Mobile":"9333129836","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"17","Student Name":"MD UZAIR QURAISHI","Father Name":"KAMRUL HASAN QURAISHI","PEN":"21788237376","DOB":"26-12-2015","Mobile":"8016405468","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"18","Student Name":"MD WASIM","Father Name":"MD NASIM","PEN":"21787740350","DOB":"07-07-2015","Mobile":"8509757907","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"19","Student Name":"SHAD MURTAZA","Father Name":"MD JASIM","PEN":"21768288622","DOB":"05-05-2015","Mobile":"7384919426","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"20","Student Name":"SK MUDASSAR HASAN","Father Name":"RAHAMAT HASAN SK","PEN":"21768388612","DOB":"07-08-2015","Mobile":"9641621559","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"21","Student Name":"TABREZ ALAM","Father Name":"PARVEJ ALAM","PEN":"21767284264","DOB":"13-12-2014","Mobile":"9641113590","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"22","Student Name":"YUSUF KHAN","Father Name":"AYUB KHAN","PEN":"21799672086","DOB":"05-11-2015","Mobile":"8617812391","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"23","Student Name":"ZEESHAN KHAN","Father Name":"DAWOOD KHAN","PEN":"21770999129","DOB":"22-05-2015","Mobile":"9647252200","CLASS":"V","SEC":"A"},
+            {"Sl. No.":"1","Student Name":"AAHIL ANSARI","Father Name":"ABDUL ANSARI","PEN":"21762967799","DOB":"07-06-2014","Mobile":"6296396570","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"2","Student Name":"ALEMIN SK","Father Name":"MD AJLAM","PEN":"22782685377","DOB":"15-10-2014","Mobile":"8293572616","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"3","Student Name":"ALI IMAM","Father Name":"LATE MD MUSTUFA","PEN":"23204633889","DOB":"01-05-2013","Mobile":"9749034876","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"4","Student Name":"ANAS SIDDIQUE","Father Name":"NIYAZ AHMAD","PEN":"21762859108","DOB":"30-09-2014","Mobile":"7596918713","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"5","Student Name":"ARMAN","Father Name":"TAUPHIK","PEN":"21716704562","DOB":"01-01-2014","Mobile":"9378252230","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"6","Student Name":"ASAD KHAN","Father Name":"SALIM KHAN","PEN":"21540739868","DOB":"21-03-2014","Mobile":"8167547114","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"7","Student Name":"ASAD KHERESHI","Father Name":"AHMED KHERESHI","PEN":"21763757434","DOB":"24-08-2014","Mobile":"8345052592","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"8","Student Name":"ASHIQUE KHAN","Father Name":"MD ASLAM KHAN","PEN":"21782149463","DOB":"18-10-2014","Mobile":"7633092321","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"9","Student Name":"ASHIQUE SK","Father Name":"KALACHAND SEKH","PEN":"21648681280","DOB":"17-10-2014","Mobile":"7001456732","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"10","Student Name":"AYAN KHAN","Father Name":"INATYAJ KHAN","PEN":"21653921184","DOB":"28-02-2014","Mobile":"8918241656","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"11","Student Name":"BITTU SHAKE","Father Name":"MD GUDDU SHAKE","PEN":"21663609293","DOB":"21-08-2014","Mobile":"9339208841","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"12","Student Name":"HAMZAH MUMTAZ","Father Name":"MD MUMTAZ","PEN":"21706569778","DOB":"01-09-2014","Mobile":"9062115450","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"13","Student Name":"IRFAN ANSARI","Father Name":"ALAM ANSARI","PEN":"21696037845","DOB":"23-08-2014","Mobile":"9378380725","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"14","Student Name":"IZZAZ KHAN","Father Name":"ABBAS KHAN","PEN":"21646173700","DOB":"17-05-2014","Mobile":"9883252354","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"15","Student Name":"MD AATIF ANSARI","Father Name":"MD ABDULLAH ANSARI","PEN":"21764447404","DOB":"12-02-2014","Mobile":"8670604619","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"16","Student Name":"MD AFHAM","Father Name":"MD ADAB","PEN":"21781048371","DOB":"13-01-2014","Mobile":"9382507516","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"17","Student Name":"MD AHIL KHAN","Father Name":"MD NASIM KHAN","PEN":"21761227131","DOB":"17-10-2014","Mobile":"8927494770","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"18","Student Name":"MD ARHAM ANSARI","Father Name":"ISTEKAR ANSARI","PEN":"21630434815","DOB":"26-08-2014","Mobile":"7029374757","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"19","Student Name":"MD ARIF","Father Name":"BELAL HUSSAIN","PEN":"21642782624","DOB":"25-01-2014","Mobile":"9091840991","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"20","Student Name":"MD ASADALI KHAN","Father Name":"MD ALI HASAN KHAN","PEN":"21599309616","DOB":"26-09-2014","Mobile":"9749922954","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"21","Student Name":"MD ATIF","Father Name":"MD AZAD","PEN":"21768121391","DOB":"03-12-2014","Mobile":"9832678757","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"22","Student Name":"MD AYAAN","Father Name":"MD DAMU","PEN":"21775705422","DOB":"21-03-2014","Mobile":"9144696662","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"23","Student Name":"MD FARHAN ANSARI","Father Name":"MD ZAHID ANSARI","PEN":"21673242850","DOB":"04-03-2014","Mobile":"9832272006","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"24","Student Name":"MD KABIR ANSARI","Father Name":"MD SONU","PEN":"21597687686","DOB":"20-11-2014","Mobile":"6297871221","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"25","Student Name":"MD MASHUD ALAM","Father Name":"MD MEHEMUD","PEN":"21772670382","DOB":"28-02-2014","Mobile":"9547401046","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"26","Student Name":"MD MOSHAHID HUSSAIN","Father Name":"MD SHAHID HUSSAIN","PEN":"21782015958","DOB":"24-05-2014","Mobile":"9641879913","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"27","Student Name":"MD RAHIM KHAN","Father Name":"MD FAHIM","PEN":"21794026038","DOB":"19-12-2014","Mobile":"8167250982","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"28","Student Name":"MD REHAN ANSARI","Father Name":"MD AZIM ANSARI","PEN":"21777911141","DOB":"20-03-2014","Mobile":"9851745737","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"29","Student Name":"MD REHAN FARID","Father Name":"MD GULAM FARID","PEN":"21729531999","DOB":"05-02-2014","Mobile":"7908116739","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"30","Student Name":"MD SAKIB QURESHI","Father Name":"MD SHAJJAD","PEN":"21750780559","DOB":"05-08-2014","Mobile":"8535998492","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"31","Student Name":"MD TABREZ","Father Name":"MD PARVEZ KHAN","PEN":"21720235556","DOB":"30-08-2014","Mobile":"9093021931","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"32","Student Name":"MD TASIN ANSARI","Father Name":"MD YASIN","PEN":"21610992939","DOB":"27-03-2014","Mobile":"8954723582","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"33","Student Name":"MD WAHEED","Father Name":"MD SARFARAJ","PEN":"21788483925","DOB":"26-09-2014","Mobile":"9134340693","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"34","Student Name":"MD WARIS","Father Name":"LT MD QURBAN ALAM","PEN":"21702102026","DOB":"24-10-2014","Mobile":"9382022292","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"35","Student Name":"NAWAZISH EKRAM","Father Name":"TARIQUE EKRAM","PEN":"21775753547","DOB":"22-10-2014","Mobile":"7908805565","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"36","Student Name":"OZAIR REZA","Father Name":"ABDUL ENAM","PEN":"21621042060","DOB":"28-04-2014","Mobile":"8617450768","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"37","Student Name":"REHAN SHAH","Father Name":"MUNNA SHAH","PEN":"21610683567","DOB":"15-06-2014","Mobile":"6754985634","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"38","Student Name":"RUSTAM KHAN","Father Name":"NOORUDDIN KHAN","PEN":"21737844279","DOB":"03-06-2014","Mobile":"6295614080","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"39","Student Name":"SAMAR QUARESHI","Father Name":"AFROZ QURESHI","PEN":"21763452585","DOB":"21-12-2014","Mobile":"7699736526","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"40","Student Name":"SARTAJ HUSSAIN","Father Name":"SABIR HUSSAIN","PEN":"21695271481","DOB":"28-08-2014","Mobile":"6295611292","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"41","Student Name":"SK ISMAIL","Father Name":"SK SAFAR ALI","PEN":"21782428650","DOB":"15-09-2014","Mobile":"8343980624","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"42","Student Name":"TABARAK MANSURI","Father Name":"FIROZ MANSURI","PEN":"23292469078","DOB":"01-01-2015","Mobile":"7047268182","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"43","Student Name":"ZISHAN KHAN","Father Name":"MD TABREJ KHAN","PEN":"21623492981","DOB":"05-10-2014","Mobile":"7478041620","CLASS":"VI","SEC":"A"},
+            {"Sl. No.":"46","Student Name":"AAMISH HAYAT","Father Name":"NASEEM AKHTAR","PEN":"21763424446","DOB":"27-03-2014","Mobile":"9431263150","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"47","Student Name":"AAUS SEKH","Father Name":"SUGU SEKH","PEN":"21690541487","DOB":"23-02-2014","Mobile":"8967773850","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"48","Student Name":"AAWED ANSARI","Father Name":"JAWED ANSARI","PEN":"21568794101","DOB":"30-05-2014","Mobile":"8388829221","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"49","Student Name":"AHMED QURESHI","Father Name":"EHSAN QURESHI","PEN":"21774376090","DOB":"18-02-2014","Mobile":"7699252510","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"50","Student Name":"ALI SHAH","Father Name":"CHOTO SHAH","PEN":"21792905706","DOB":"20-12-2014","Mobile":"8670872801","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"51","Student Name":"EKRAM KHAN","Father Name":"IMRAN KHAN","PEN":"21759250027","DOB":"20-10-2014","Mobile":"8017602805","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"52","Student Name":"FARDEEN KHAN","Father Name":"SALAUDDIN SK","PEN":"21692075643","DOB":"19-08-2014","Mobile":"9002265060","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"53","Student Name":"HABIBUL KHAN","Father Name":"SHAHBAJ KHAN","PEN":"23253618881","DOB":"01-06-2014","Mobile":"7908378701","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"54","Student Name":"IZTEBA ZIAUDDDIN","Father Name":"MD ZIAUDDIN","PEN":"23129285107","DOB":"13-03-2014","Mobile":"9332483141","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"55","Student Name":"MD AHIL KHAN","Father Name":"MD PARWEJ ALAM KHAN","PEN":"23854391574","DOB":"15-08-2014","Mobile":"7814707718","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"56","Student Name":"MD ALTAMAS ANSARI","Father Name":"MD SARFARAJ ANSARI","PEN":"20804355133","DOB":"21-09-2013","Mobile":"9064784817","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"57","Student Name":"MD DANISH QURAISHI","Father Name":"MD SHAMIM QURAISHI","PEN":"21793040534","DOB":"25-02-2013","Mobile":"8340392303","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"58","Student Name":"MD FARHAN","Father Name":"MD RIZWAN","PEN":"21739414767","DOB":"14-11-2014","Mobile":"7047300469","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"59","Student Name":"MD FARHAN QURAISHI","Father Name":"MD ATIK QURAISHI","PEN":"23220279894","DOB":"30-04-2015","Mobile":"9332344337","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"60","Student Name":"MD IMRAN ANSARI","Father Name":"WAKIL ANSARI","PEN":"21781226394","DOB":"07-07-2014","Mobile":"8116178710","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"61","Student Name":"MD IRFAN ANSARI","Father Name":"MD SAGIR ANSARI","PEN":"21785905855","DOB":"15-01-2015","Mobile":"8197734752","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"62","Student Name":"MD JAHID KHAN","Father Name":"MD MUSTAK KHAN","PEN":"21781969597","DOB":"07-12-2014","Mobile":"7908378701","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"63","Student Name":"MD JUNED ANSARI","Father Name":"MD KALIM ANSARI","PEN":"21647692419","DOB":"13-11-2014","Mobile":"9476493272","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"64","Student Name":"MD NASIRUDDIN","Father Name":"MD SHAMIM","PEN":"21674338165","DOB":"23-10-2014","Mobile":"9832666706","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"65","Student Name":"MD REYAZ","Father Name":"GULAM SARABAR","PEN":"21775953558","DOB":"01-02-2014","Mobile":"9635024657","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"66","Student Name":"MD SAFYAN ANSARI","Father Name":"NAZIR ANSARI","PEN":"21762731380","DOB":"09-06-2014","Mobile":"9832248725","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"67","Student Name":"MD SAHEB","Father Name":"MD SALAUDDIN","PEN":"21500082956","DOB":"05-12-2013","Mobile":"8116040261","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"68","Student Name":"MD SAMIR","Father Name":"MD SHAMSUDDIN","PEN":"21647975478","DOB":"20-01-2014","Mobile":"8513944524","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"69","Student Name":"MD SHABBAR ALAM","Father Name":"MD SHADAB ALAM","PEN":"21781151367","DOB":"14-01-2014","Mobile":"8372924385","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"70","Student Name":"MD SHAHID ALAM","Father Name":"MD SABIR ALAM","PEN":"21527313791","DOB":"01-01-2015","Mobile":"9732073109","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"71","Student Name":"MD SHAHJADA","Father Name":"MD ALIMUDDIN","PEN":"21769079526","DOB":"20-09-2014","Mobile":"8101168451","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"72","Student Name":"MD SOHAIL","Father Name":"MD AZAD","PEN":"21675297010","DOB":"31-08-2013","Mobile":"7866012400","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"73","Student Name":"MD TAUHID KHAN","Father Name":"JASIM KHAN","PEN":"21792571724","DOB":"20-09-2014","Mobile":"9547738793","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"74","Student Name":"MD TAYYAB","Father Name":"MD TAUQEER","PEN":"21709137559","DOB":"10-09-2014","Mobile":"9547533144","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"75","Student Name":"MD UMAR SHAHZADA","Father Name":"MD SHAHZADA","PEN":"23669922293","DOB":"21-09-2014","Mobile":"7001334717","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"76","Student Name":"MOBASSIR TANWEER","Father Name":"TANWEER AHMAD","PEN":"21709737008","DOB":"01-06-2014","Mobile":"9547636466","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"77","Student Name":"MOHAMMAD HAZIB","Father Name":"ZAHID QURAISHI","PEN":"21558197689","DOB":"26-05-2014","Mobile":"8016664944","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"78","Student Name":"MOHAMMAD HUSSAIN SEKH","Father Name":"MOHAMMAD MUNNA SEKH","PEN":"21784310991","DOB":"04-11-2014","Mobile":"8652283745","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"79","Student Name":"MOHAMMAD WASIM","Father Name":"MOHAMMAD NASIM","PEN":"23315841727","DOB":"28-02-2014","Mobile":"9333135873","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"80","Student Name":"SAHID SK","Father Name":"BIRU SHEIKH","PEN":"21768040778","DOB":"04-12-2014","Mobile":"9933490305","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"81","Student Name":"SAIFALI SHA","Father Name":"MOBARAK SHA","PEN":"21709093750","DOB":"06-04-2014","Mobile":"8370973268","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"82","Student Name":"SK AHMAD RAZA","Father Name":"MD KAJIM","PEN":"21593070089","DOB":"23-11-2014","Mobile":"9093874270","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"83","Student Name":"SK MD ZAHIRUL HASAN","Father Name":"JAHIR HOSSAIN","PEN":"21782683199","DOB":"01-09-2014","Mobile":"9333231983","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"84","Student Name":"SUFIYAN SEIKH","Father Name":"ABDUR RAHMAN SEIKH","PEN":"21796534378","DOB":"05-12-2014","Mobile":"9614108442","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"85","Student Name":"SYED SAIF HUSSAIN","Father Name":"KAFALAT HUSSAIN","PEN":"21759663898","DOB":"19-09-2014","Mobile":"8101237062","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"86","Student Name":"TASEEL ANWAR","Father Name":"ANWARUL ISLAM","PEN":"21798193531","DOB":"19-10-2014","Mobile":"9333619946","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"87","Student Name":"ZEESHAN KHAN","Father Name":"USMAN KHAN","PEN":"21573498368","DOB":"13-04-2014","Mobile":"8116868225","CLASS":"VI","SEC":"B"},
+            {"Sl. No.":"1","Student Name":"ABESH SEKH","Father Name":"NOUSHAD SEKH","PEN":"21765141984","DOB":"12-03-2013","Mobile":"8670271285","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"2","Student Name":"ARIFE ANSARI","Father Name":"SADDAM ANSARI","PEN":"21561923092","DOB":"04-09-2013","Mobile":"6294253144","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"3","Student Name":"ARSHAD KHAN","Father Name":"MD NIZAM","PEN":"21435106705","DOB":"23-05-2013","Mobile":"","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"4","Student Name":"AYAIN KHAN","Father Name":"VADUD KHAN","PEN":"21832015012","DOB":"21-12-2013","Mobile":"9144980906","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"5","Student Name":"DILJAN SEKH","Father Name":"GULAM ZAFAR SEKH","PEN":"21776692016","DOB":"09-08-2013","Mobile":"","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"6","Student Name":"FARHAN KHAN","Father Name":"VADUD KHAN","PEN":"21848659918","DOB":"21-12-2013","Mobile":"9144980906","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"7","Student Name":"HAMMAD SAJID","Father Name":"SAJID ANWAR","PEN":"21775004712","DOB":"15-11-2013","Mobile":"9832818876","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"8","Student Name":"HUNAIN ZUBAIR","Father Name":"ZUBAIR ALAM","PEN":"21774468157","DOB":"05-12-2012","Mobile":"9749356494","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"9","Student Name":"IBRAHIM SHA","Father Name":"BABLU SHA","PEN":"21750617968","DOB":"10-05-2013","Mobile":"9434578834","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"10","Student Name":"IRFAN KHAN","Father Name":"IMRAN KHAN","PEN":"21773616959","DOB":"01-06-2015","Mobile":"8017602805","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"11","Student Name":"IRFAN MUNNA KHAN","Father Name":"MD MUNNA KHAN","PEN":"21788796621","DOB":"04-05-2013","Mobile":"9333909604","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"12","Student Name":"JUNAID KHAN ALIES MD JUNAID KHAN","Father Name":"KAMAL KHAN ALIES MD KAMAL KHAN","PEN":"21504068307","DOB":"18-08-2012","Mobile":"","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"13","Student Name":"KARIM KHAN","Father Name":"KALIM KHAN","PEN":"21697641356","DOB":"21-09-2013","Mobile":"9434578948","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"14","Student Name":"MD AATIF TAUFIQUE","Father Name":"MD TAUFIQUE ALAM","PEN":"23416720230","DOB":"17-03-2014","Mobile":"9940159637","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"15","Student Name":"MD AJIL ANSARI","Father Name":"MD SAHID ANSARI","PEN":"21544429284","DOB":"06-10-2013","Mobile":"9333701304","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"16","Student Name":"MD ASIF","Father Name":"IMAM HUSSAIN","PEN":"21571562571","DOB":"03-04-2013","Mobile":"7764825515","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"17","Student Name":"MD AYAAN ANSARI","Father Name":"SHAKIL ANSARI","PEN":"21774065169","DOB":"12-10-2013","Mobile":"9144702578","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"18","Student Name":"MD AYAN KHAN","Father Name":"MD JASIM KHAN","PEN":"21773893137","DOB":"27-10-2013","Mobile":"8509578778","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"19","Student Name":"MD BASIM","Father Name":"MD ATAULLAH","PEN":"21534355805","DOB":"25-11-2013","Mobile":"9800413161","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"20","Student Name":"MD DANIYAL","Father Name":"MD SALAHUDDIN","PEN":"21563273117","DOB":"10-12-2013","Mobile":"7362909068","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"21","Student Name":"MD DILSAN KHAN","Father Name":"MD IBRAR KHAN","PEN":"21788517025","DOB":"11-11-2013","Mobile":"8158811228","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"22","Student Name":"MD FAIZAN","Father Name":"MD EKHLAK","PEN":"21732919029","DOB":"21-04-2013","Mobile":"7679290180","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"23","Student Name":"MD FARHAN ALI","Father Name":"MD QURBAN ALI","PEN":"23374111474","DOB":"01-01-2013","Mobile":"7001697636","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"24","Student Name":"MD IFTEKHAR ALAM","Father Name":"MD SARFARAJ ALAM","PEN":"21724835781","DOB":"10-05-2013","Mobile":"9333317550","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"25","Student Name":"MD JUNED KHAN","Father Name":"MD SANAUWAR KHAN","PEN":"21776610024","DOB":"09-09-2014","Mobile":"9002493138","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"26","Student Name":"MD OWAIS MUSTAFA","Father Name":"MD SHAMSER ALAM","PEN":"21561691107","DOB":"31-08-2013","Mobile":"9093635573","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"27","Student Name":"MD RAJAB","Father Name":"MD KALLU","PEN":"21656872546","DOB":"29-05-2013","Mobile":"7001245689","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"28","Student Name":"MD REHAN SK","Father Name":"MD IRSHAD SK","PEN":"21536407823","DOB":"20-12-2013","Mobile":"9093447064","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"29","Student Name":"MD SAAD QUAMAR","Father Name":"MD QAMRUDDIN","PEN":"21782123612","DOB":"30-10-2013","Mobile":"9333949904","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"30","Student Name":"MD SAHBAJ ANSARI","Father Name":"LT SIKANDAR ALAM","PEN":"21784523278","DOB":"29-10-2013","Mobile":"9563590403","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"31","Student Name":"MD SAHIL","Father Name":"LT ABDUL SOHAIL","PEN":"21782161702","DOB":"15-07-2013","Mobile":"9932285973","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"32","Student Name":"MD SHAHID","Father Name":"MD SHAKIL","PEN":"21772746293","DOB":"15-11-2013","Mobile":"7001643968","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"33","Student Name":"MD UMAR MANSOORI","Father Name":"IMTIYAZ MANSOORI","PEN":"21775014468","DOB":"06-06-2013","Mobile":"9832666184","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"34","Student Name":"RAHAMAT HUSSAIN","Father Name":"MUMTAZ HUSSAIN","PEN":"21791893537","DOB":"20-07-2012","Mobile":"8907666778","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"35","Student Name":"REHAN ANSARI","Father Name":"SHAMS TABREJ","PEN":"21768937036","DOB":"30-07-2013","Mobile":"7908739558","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"36","Student Name":"REHAN SK","Father Name":"SAZAD SK","PEN":"21466228856","DOB":"04-02-2013","Mobile":"8116172872","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"37","Student Name":"SAHIL","Father Name":"SHAKIL","PEN":"21786305258","DOB":"20-06-2013","Mobile":"8609861597","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"38","Student Name":"SAIYAD NAZIR","Father Name":"SAYED SABIL ALIES MD SABIR SAIYAD","PEN":"21686587503","DOB":"02-07-2013","Mobile":"9641295187","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"39","Student Name":"SAKIR KHAN","Father Name":"JAKIR KHAN","PEN":"23213955266","DOB":"15-09-2013","Mobile":"9333666660","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"40","Student Name":"SEKH ASAD EQBAL","Father Name":"HALIM SK","PEN":"21712172533","DOB":"27-02-2013","Mobile":"9457883478","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"41","Student Name":"SHAMSHAD ALAM","Father Name":"NAUSHAD ALAM","PEN":"21766775493","DOB":"19-06-2013","Mobile":"9144687171","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"42","Student Name":"SK REHAN","Father Name":"SK UKIL","PEN":"21776625510","DOB":"28-09-2013","Mobile":"9434576634","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"43","Student Name":"SK SABIR","Father Name":"SK NASIM","PEN":"21690496318","DOB":"24-08-2013","Mobile":"8670277302","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"44","Student Name":"SK SOHEB","Father Name":"PINTU SEKH","PEN":"21767825879","DOB":"18-06-2013","Mobile":"9083244213","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"45","Student Name":"SOHAIL ANSARI","Father Name":"ISLAM ANSARI","PEN":"21525955226","DOB":"01-07-2013","Mobile":"8116868255","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"46","Student Name":"TAUSIF RAZA","Father Name":"SHAUKAT ALI","PEN":"21799629285","DOB":"07-12-2013","Mobile":"8293877066","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"47","Student Name":"UBAID KHALID","Father Name":"MD KHALID KHAN","PEN":"21771904533","DOB":"19-04-2013","Mobile":"8116446158","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"48","Student Name":"ZIAUL NABI","Father Name":"MD MUZZAFAR ANSARI","PEN":"21611675548","DOB":"01-12-2013","Mobile":"6295343630","CLASS":"VII","SEC":"A"},
+            {"Sl. No.":"49","Student Name":"AAMIR SHA","Father Name":"SIKANDAR SHA","PEN":"21531420055","DOB":"22-03-2013","Mobile":"","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"50","Student Name":"ABU HUZIFA","Father Name":"SHABBIR AHMED","PEN":"21769684942","DOB":"23-08-2013","Mobile":"9832145687","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"51","Student Name":"ADNAN QURAISHI","Father Name":"GULAB QURAISHI","PEN":"21550611907","DOB":"27-10-2013","Mobile":"8250797050","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"52","Student Name":"AHMAD RAZA SIDDIQUE","Father Name":"MD WAKIL","PEN":"21795102508","DOB":"27-12-2013","Mobile":"7477348641","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"53","Student Name":"ALFAAZ SHAH","Father Name":"NAZIR SHAH","PEN":"21775521895","DOB":"25-11-2013","Mobile":"8944895957","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"54","Student Name":"AREEB HAYAT AHMAD","Father Name":"MD SHAKIL","PEN":"21786301039","DOB":"26-06-2013","Mobile":"8514062446","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"55","Student Name":"AYAN ALAM","Father Name":"MD TAHSIN ALAM","PEN":"21632473159","DOB":"06-06-2013","Mobile":"8972483359","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"56","Student Name":"BILAL ANSARI","Father Name":"REJAUL ANSARI","PEN":"21529321180","DOB":"12-01-2013","Mobile":"","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"57","Student Name":"GULAM GOUSH","Father Name":"MD HASRAT KHAN","PEN":"21753215164","DOB":"20-12-2013","Mobile":"","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"58","Student Name":"HOSSEN ANSARI","Father Name":"MD SHABUDDIN","PEN":"21558642304","DOB":"29-08-2013","Mobile":"9433578828","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"59","Student Name":"KABIR ALAM","Father Name":"PARBESH ALAM","PEN":"21578346427","DOB":"25-11-2012","Mobile":"9883240058","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"60","Student Name":"MD AFFAN","Father Name":"MD SARFUDDIN","PEN":"21788983969","DOB":"07-11-2013","Mobile":"7585091774","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"61","Student Name":"MD AHMED RAZA","Father Name":"MD RINKU","PEN":"21782947797","DOB":"04-07-2013","Mobile":"6296859632","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"62","Student Name":"MD AHTASAM","Father Name":"MD RAJU","PEN":"21776615733","DOB":"09-06-2012","Mobile":"8670866295","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"63","Student Name":"MD ALI SAN","Father Name":"MD SHARIF ALAM","PEN":"21706722326","DOB":"23-10-2013","Mobile":"8116992221","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"64","Student Name":"MD ALTAIF","Father Name":"MD MAQBUL","PEN":"21467417848","DOB":"19-05-2013","Mobile":"6294793565","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"65","Student Name":"MD ARMAN","Father Name":"KAIAMUDDIN ALIAS QUAMUDDIN QURAISHI","PEN":"21448688690","DOB":"28-07-2013","Mobile":"","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"66","Student Name":"MD ARSHAD KHAN","Father Name":"MD TAUQIR KHAN","PEN":"21771126621","DOB":"20-05-2014","Mobile":"9333559265","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"67","Student Name":"MD ASAD","Father Name":"SK EHTESHAM","PEN":"21545162509","DOB":"09-11-2013","Mobile":"8670265236","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"68","Student Name":"MD AYAAN SAYEEDI","Father Name":"MD SAYEED","PEN":"21765616757","DOB":"23-06-2013","Mobile":"9332151573","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"69","Student Name":"MD AYAN KHAN","Father Name":"LATE MD MISTAR KHAN","PEN":"21775561426","DOB":"18-03-2014","Mobile":"9144143350","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"70","Student Name":"MD FAIZ ANSARI","Father Name":"MD AMIR ANSARI","PEN":"21568815667","DOB":"08-12-2013","Mobile":"","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"71","Student Name":"MD FARMAN SHAH","Father Name":"MD ARMAN SHAH","PEN":"21581017544","DOB":"21-11-2013","Mobile":"9933441475","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"72","Student Name":"MD HANZALA SUFIYAN","Father Name":"MD HALIM","PEN":"21794002641","DOB":"08-07-2015","Mobile":"9332122721","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"73","Student Name":"MD JAHID","Father Name":"MD ZULFEQAR AHMAD","PEN":"21556171039","DOB":"31-08-2013","Mobile":"9382465167","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"74","Student Name":"MD JISHAN QUARAISHI","Father Name":"MD WARIS HUSSAIN","PEN":"21770994826","DOB":"04-07-2013","Mobile":"8538006076","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"75","Student Name":"MD MAAZ","Father Name":"MD MUBARAK ANSARI","PEN":"20919915363","DOB":"28-07-2013","Mobile":"9199420801","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"76","Student Name":"MD NOOR HASSAN","Father Name":"MD FIROZ","PEN":"21761525455","DOB":"25-07-2012","Mobile":"9749533286","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"77","Student Name":"MD RAHAMAT ALI","Father Name":"MD KOSAR ALI","PEN":"22760923679","DOB":"15-11-2013","Mobile":"7364912561","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"78","Student Name":"MD REHAN KHAN","Father Name":"MD MERAJ KHAN","PEN":"21760857194","DOB":"10-03-2013","Mobile":"7499982608","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"79","Student Name":"MD SAHANSHA KHAN","Father Name":"GUDDU KHAN","PEN":"21762916594","DOB":"12-07-2013","Mobile":"7501488700","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"80","Student Name":"MD SHAHZAIB ALAM","Father Name":"MD AFTAB ALAM","PEN":"23188824564","DOB":"20-11-2013","Mobile":"9144238779","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"81","Student Name":"MD TAHA TOFAIL","Father Name":"MD TOFAIL AHMED","PEN":"21787015090","DOB":"30-10-2014","Mobile":"8509606782","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"82","Student Name":"MD TANWEER HUSSAIN","Father Name":"LATE MD SABIR HUSSEN","PEN":"21799122247","DOB":"15-08-2013","Mobile":"9093210518","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"83","Student Name":"MD UJER ALI","Father Name":"MD TAJUDDIN","PEN":"23043468007","DOB":"08-05-2013","Mobile":"8972701261","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"84","Student Name":"MD WASIM ANSARI","Father Name":"MD SAGIR ANSARI","PEN":"21785507941","DOB":"03-08-2012","Mobile":"8197734752","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"85","Student Name":"MOHAMMAD UMAR","Father Name":"MD SHAMIM","PEN":"21763868635","DOB":"11-01-2014","Mobile":"9333906105","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"86","Student Name":"RAJA","Father Name":"MD AZAD MUNSURI","PEN":"21766343425","DOB":"14-11-2013","Mobile":"8609922705","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"87","Student Name":"SAMSHUL ANSARI","Father Name":"BABU ANSARI","PEN":"21475707743","DOB":"09-12-2013","Mobile":"8250798484","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"88","Student Name":"SARFARAZ ANSARI","Father Name":"SOHRAB ANSARI ALIES MD SOURAB","PEN":"21587015442","DOB":"24-02-2013","Mobile":"7319270067","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"89","Student Name":"SHADAB SAH","Father Name":"SOHRAB SAH","PEN":"21724346759","DOB":"27-09-2013","Mobile":"8509589045","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"90","Student Name":"SOHEL KHAN","Father Name":"NISHAR KHAN","PEN":"21799199305","DOB":"20-10-2013","Mobile":"9091060678","CLASS":"VII","SEC":"B"},
+            {"Sl. No.":"1","Student Name":"AHEM KURESHI","Father Name":"MERAJ KURESHI","PEN":"21509156514","DOB":"30-03-2012","Mobile":"9735060592","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"2","Student Name":"AMAN KHAN","Father Name":"SIRAJ KHAN","PEN":"21559093217","DOB":"20-08-2012","Mobile":"9319088791","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"3","Student Name":"ANAS IQBAL","Father Name":"JAWAID IQBAL","PEN":"21482091738","DOB":"30-05-2012","Mobile":"7864860653","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"4","Student Name":"ASAD AHMAD ANSARI","Father Name":"MD AKRAM ANSARI","PEN":"21609988486","DOB":"28-01-2013","Mobile":"9533366660","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"5","Student Name":"AYAN KHAN","Father Name":"MOHAMMAD IQBAL KHAN","PEN":"23435623676","DOB":"16-08-2009","Mobile":"8116237605","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"6","Student Name":"AZHAN SIDDIQUEE","Father Name":"MD MOINUDDIN","PEN":"21770818202","DOB":"20-06-2012","Mobile":"8927962350","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"7","Student Name":"FAZAL SHA","Father Name":"SAHID SHA","PEN":"21539619230","DOB":"06-08-2012","Mobile":"9333666666","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"8","Student Name":"FAZAR ANSARI","Father Name":"AKHTAR ANSARI","PEN":"21577383969","DOB":"31-05-2012","Mobile":"7362958071","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"9","Student Name":"HANJALA KHAN","Father Name":"ANARUL KHAN","PEN":"21686903579","DOB":"16-01-2012","Mobile":"9832112750","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"10","Student Name":"IBRAHIM HASSAN","Father Name":"MD AKTAR","PEN":"21529465712","DOB":"15-06-2012","Mobile":"7074968834","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"11","Student Name":"IMRAN MANSURI","Father Name":"IMTEAZ MANSURI","PEN":"21549647642","DOB":"10-12-2012","Mobile":"8116801848","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"12","Student Name":"KAMRAN QURAISHI","Father Name":"KAMAL QURAISHI","PEN":"21476125905","DOB":"11-08-2012","Mobile":"7478496323","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"13","Student Name":"MD ABDUL ZAID AKHTER","Father Name":"MD ZAHID AKHTER","PEN":"21475482144","DOB":"27-02-2012","Mobile":"7074554356","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"14","Student Name":"MD ALTAMASH","Father Name":"MD ALAM","PEN":"21460366277","DOB":"25-06-2012","Mobile":"","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"15","Student Name":"MD ARSHAD KHAN","Father Name":"MD HAFIZ KHAN","PEN":"21585144002","DOB":"13-09-2012","Mobile":"","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"16","Student Name":"MD ARSHAD WARSI","Father Name":"MD ASGAR","PEN":"21471720847","DOB":"29-02-2012","Mobile":"8348468269","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"17","Student Name":"MD ASAD","Father Name":"MD MUSHTAQEEM","PEN":"22798884303","DOB":"10-01-2013","Mobile":"7908524296","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"18","Student Name":"MD ASAD ANSARI","Father Name":"MD SHAHID ANSARI","PEN":"21549235976","DOB":"24-03-2012","Mobile":"9883149170","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"19","Student Name":"MD AYAN","Father Name":"MD ISHTEYAQUE","PEN":"23214931931","DOB":"14-01-2012","Mobile":"9749261672","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"20","Student Name":"MD EJAZ","Father Name":"MD RAJU","PEN":"21555562545","DOB":"21-02-2011","Mobile":"7469995163","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"21","Student Name":"MD FAIZAN NAWAJ KHAN","Father Name":"MD SHAHNAWAZ KHAN","PEN":"21522809883","DOB":"26-07-2012","Mobile":"9851446821","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"22","Student Name":"MD FARHAN","Father Name":"MD FIROJ","PEN":"21513700210","DOB":"19-03-2012","Mobile":"9832172638","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"23","Student Name":"MD FARHAN KHAN","Father Name":"MD AKBAR KHAN","PEN":"21604671702","DOB":"26-12-2012","Mobile":"8906197309","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"24","Student Name":"MD IRFAN KHAN","Father Name":"KAUSAR KHAN","PEN":"21668064427","DOB":"25-03-2012","Mobile":"9614958101","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"25","Student Name":"MD IRSHAD KHAN","Father Name":"MD TAUQIR KHAN","PEN":"20581390437","DOB":"17-05-2012","Mobile":"7384474428","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"26","Student Name":"MD KAIF ANSARI","Father Name":"NAYEEM ANSARI","PEN":"21663591409","DOB":"17-10-2012","Mobile":"9091862259","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"27","Student Name":"MD NAZISH RAZA","Father Name":"MD NAZIR HUSSAIN","PEN":"20977028244","DOB":"21-12-2012","Mobile":"7501626641","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"28","Student Name":"MD RAB NAWAZ","Father Name":"MD AMZAD","PEN":"21695876421","DOB":"01-01-2013","Mobile":"7430997695","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"29","Student Name":"MD SADDAR","Father Name":"ASGAR ALI","PEN":"21521462036","DOB":"08-11-2012","Mobile":"9333923125","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"30","Student Name":"MD SARFARAZ","Father Name":"RAJA MOHAMMED","PEN":"21581511449","DOB":"26-12-2012","Mobile":"8348570909","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"31","Student Name":"MD SAYEED KHAN","Father Name":"ABDUL BASHIR","PEN":"23132208714","DOB":"01-09-2012","Mobile":"9091445953","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"32","Student Name":"MD SHAMSAD KHAN","Father Name":"MD SIRAJ KHAN","PEN":"23293663149","DOB":"22-10-2008","Mobile":"7501464817","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"33","Student Name":"MD ZASIMUDDIN HUSSAIN","Father Name":"MD TAJUDDIN","PEN":"21769863822","DOB":"07-01-2011","Mobile":"7001555195","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"34","Student Name":"MEHRAB KHAN","Father Name":"MANIR KHAN","PEN":"21639524841","DOB":"17-11-2011","Mobile":"7318768573","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"35","Student Name":"REHAN SAH","Father Name":"MD FIROZ SAH","PEN":"21617808063","DOB":"24-04-2012","Mobile":"7074811526","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"36","Student Name":"REHAN SHA","Father Name":"AKHTAR SHA","PEN":"21475210980","DOB":"28-12-2012","Mobile":"9333666600","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"37","Student Name":"RIZWAN ANSARI","Father Name":"SHAMSHER ANSARI","PEN":"21498497551","DOB":"14-12-2012","Mobile":"9333122620","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"38","Student Name":"SADDAB KHAN","Father Name":"SAMIM KHAN","PEN":"21668732094","DOB":"14-09-2012","Mobile":"","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"39","Student Name":"SAHNAWAJ ANSARI","Father Name":"MD AZAD","PEN":"21625549200","DOB":"16-04-2012","Mobile":"7866012400","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"40","Student Name":"SHAN KHAN","Father Name":"SAJJAD KHAN","PEN":"21793126554","DOB":"07-07-2012","Mobile":"9002546829","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"41","Student Name":"SK MOHD IRFAN","Father Name":"SK MOHD RAJEN","PEN":"23420239126","DOB":"14-04-2009","Mobile":"9091743131","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"42","Student Name":"SONU SEKH","Father Name":"NAIM SEKH","PEN":"21540216095","DOB":"15-09-2012","Mobile":"7501626634","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"43","Student Name":"TANZEER ATYAB FAHMI","Father Name":"ABDUL HAI SHAHZAD FAHMI","PEN":"21581920219","DOB":"02-08-2012","Mobile":"7364848063","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"44","Student Name":"UMAR FIROZ","Father Name":"UMAR HAYAT","PEN":"21440177929","DOB":"08-01-2012","Mobile":"","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"45","Student Name":"ZAHID SHA","Father Name":"SALIM SHA","PEN":"23347621584","DOB":"07-12-2012","Mobile":"8967972109","CLASS":"VIII","SEC":"A"},
+            {"Sl. No.":"46","Student Name":"ABDUL RAHAMAN","Father Name":"NESAR KHAN","PEN":"21554309596","DOB":"21-05-2012","Mobile":"9144046369","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"47","Student Name":"ABHIJAAN RAHMAAN","Father Name":"INTEKHAB ALAM","PEN":"21490715314","DOB":"05-10-2012","Mobile":"","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"48","Student Name":"AHAD REYAN","Father Name":"MD SHADAB ALAM","PEN":"21647340324","DOB":"16-05-2012","Mobile":"7001675745","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"49","Student Name":"ANIS SEKH","Father Name":"SALIM SEKH","PEN":"21475275004","DOB":"17-04-2011","Mobile":"9333666666","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"50","Student Name":"ARIZ ARSY","Father Name":"MD AKRAM","PEN":"21438064813","DOB":"13-06-2012","Mobile":"8116969537","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"51","Student Name":"ARMAN SEKH","Father Name":"SK HAIDAR","PEN":"21755800826","DOB":"21-02-2012","Mobile":"9582006512","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"52","Student Name":"ATIF KHAN","Father Name":"SAKIM KHAN","PEN":"21438435884","DOB":"01-01-2011","Mobile":"9832595370","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"53","Student Name":"CHAND SHEIKH","Father Name":"MD TAHIR SHEIKH","PEN":"21459231645","DOB":"16-01-2012","Mobile":"9333666666","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"54","Student Name":"EBRAN KHAN","Father Name":"MD IBRAR KHAN","PEN":"21474922307","DOB":"15-02-2012","Mobile":"","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"55","Student Name":"FAIJAN QURAISHI","Father Name":"AFZAL QURAISHI","PEN":"21681005419","DOB":"20-08-2012","Mobile":"8116954411","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"56","Student Name":"FAISAL KHAN","Father Name":"MD RAFIQUE KHAN","PEN":"21707286269","DOB":"06-11-2012","Mobile":"9002631499","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"57","Student Name":"FARAZ KHAN","Father Name":"MD SHAMIM KHAN","PEN":"21487204131","DOB":"10-07-2013","Mobile":"9832906076","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"58","Student Name":"FIRDOUS KHAN","Father Name":"CHHOTE KHAN","PEN":"21506585904","DOB":"12-02-2012","Mobile":"","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"59","Student Name":"IMRAN KHAN","Father Name":"MD SELIM KHAN","PEN":"21646272484","DOB":"22-06-2012","Mobile":"9547067257","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"60","Student Name":"ISLAM KHAN","Father Name":"JASHIM KHAN","PEN":"21573528757","DOB":"10-11-2012","Mobile":"","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"61","Student Name":"ISMILE KHAN","Father Name":"JAMAL KHAN","PEN":"21469355706","DOB":"25-05-2012","Mobile":"9333666660","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"62","Student Name":"KHAIRUDDIN ANSARI","Father Name":"TAZUDDIN ANSARI","PEN":"21466619658","DOB":"25-10-2012","Mobile":"9749526387","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"63","Student Name":"KHURSHID ALAM","Father Name":"MAZHAR HUSSAIN","PEN":"21784025908","DOB":"23-03-2012","Mobile":"7699001580","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"64","Student Name":"MD AIYAN REZA","Father Name":"MD SAMSER ALAM","PEN":"21647719346","DOB":"27-09-2011","Mobile":"9093635573","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"65","Student Name":"MD ALTAMAS SAH","Father Name":"TAUQUIR SAH","PEN":"21630935635","DOB":"20-10-2012","Mobile":"9333666660","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"66","Student Name":"MD ARHAN SHAKIL","Father Name":"MD SHAKIL","PEN":"21532655153","DOB":"15-01-2013","Mobile":"9333666660","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"67","Student Name":"MD ARIF KHAN","Father Name":"AZAD KHAN","PEN":"21578847141","DOB":"25-07-2012","Mobile":"","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"68","Student Name":"MD ARMAN","Father Name":"MD WASIM SIDDQIE","PEN":"21538096171","DOB":"01-07-2012","Mobile":"9332266985","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"69","Student Name":"MD ASAD ALAM","Father Name":"MD SHADAB ALAM","PEN":"21447931540","DOB":"01-07-2013","Mobile":"7001324567","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"70","Student Name":"MD ATIQUE UR RAHMANI","Father Name":"NAQIB RAHMANI","PEN":"23432016222","DOB":"05-01-2013","Mobile":"8388890100","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"71","Student Name":"MD AYAIN","Father Name":"MD PARWEZ","PEN":"21489818089","DOB":"27-01-2013","Mobile":"9333666660","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"72","Student Name":"MD AZHAR","Father Name":"MD RAFIQUE","PEN":"21555531580","DOB":"10-05-2012","Mobile":"","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"73","Student Name":"MD DILJAN","Father Name":"MD TIPU","PEN":"21511913285","DOB":"24-08-2012","Mobile":"9564431971","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"74","Student Name":"MD FAIZANUDDIN","Father Name":"MD TAJUDDIN","PEN":"21580939469","DOB":"13-11-2012","Mobile":"8944984080","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"75","Student Name":"MD HASNAIN","Father Name":"MD TAJUDDIN","PEN":"21685376897","DOB":"25-12-2011","Mobile":"8116148019","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"76","Student Name":"MD HASSAAN HASSAN","Father Name":"MD HASSAN","PEN":"23556942673","DOB":"29-10-2012","Mobile":"9832156711","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"77","Student Name":"MD IMTIYAZ","Father Name":"MD RUSTAM ANSARI","PEN":"21767726666","DOB":"11-01-2013","Mobile":"9333666660","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"78","Student Name":"MD KAIEF MANSURI","Father Name":"AZAD MUNSURI","PEN":"21799311083","DOB":"22-05-2011","Mobile":"8965241536","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"79","Student Name":"MD KAMRUDDIN","Father Name":"MOHAMMED SALAUDDIN","PEN":"23242367107","DOB":"17-12-2012","Mobile":"8538029231","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"80","Student Name":"MD NADEEM ANSARI","Father Name":"TAJ ANSARI","PEN":"21708904888","DOB":"30-06-2012","Mobile":"9608282301","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"81","Student Name":"MD NAUSHAD SHA","Father Name":"MD SHAMIM SHA","PEN":"22812118875","DOB":"21-04-2012","Mobile":"6295613934","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"82","Student Name":"MD NISAR ANSARI","Father Name":"MANJOOR ANSARI","PEN":"21460952376","DOB":"22-02-2012","Mobile":"9134800715","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"83","Student Name":"MD SAHADAT","Father Name":"MD PARVEJ HUSSAIN","PEN":"21664500857","DOB":"06-07-2011","Mobile":"8348180448","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"84","Student Name":"MD SAHIL","Father Name":"MD SALAUDDIN","PEN":"21636894702","DOB":"05-12-2012","Mobile":"8116040261","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"85","Student Name":"MD SARFARAZ ALAM","Father Name":"TABREJ ALAM","PEN":"23113511191","DOB":"02-11-2012","Mobile":"7001019631","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"86","Student Name":"MD SHAHBAZ KHAN","Father Name":"MD FIROZ KHAN","PEN":"21497916131","DOB":"01-01-2012","Mobile":"7596845204","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"87","Student Name":"MD SHAMSUL ALAM SK","Father Name":"SAMSER ALAM","PEN":"21487459546","DOB":"02-12-2012","Mobile":"9134789294","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"88","Student Name":"MD TAAZ KHAN","Father Name":"MD KALIM","PEN":"21580933925","DOB":"26-05-2012","Mobile":"9333122620","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"89","Student Name":"MOHAMMAD ARSH","Father Name":"MD AZAD","PEN":"23013387598","DOB":"06-12-2011","Mobile":"","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"90","Student Name":"MUKARRIB SIDDQUE","Father Name":"MD NADIM","PEN":"21547233400","DOB":"01-08-2012","Mobile":"8637380486","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"91","Student Name":"NIYAZ KHAN","Father Name":"ASLAM KHAN","PEN":"21586578114","DOB":"25-12-2012","Mobile":"9933400107","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"92","Student Name":"RAHAMAT KHAN","Father Name":"KAMAL KHAN","PEN":"21704428761","DOB":"21-07-2012","Mobile":"9333366666","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"93","Student Name":"RAHIM MANSOORI","Father Name":"MD SAMSER MANSOORI","PEN":"21663153688","DOB":"20-05-2012","Mobile":"8906831428","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"94","Student Name":"REHAN MOHAMMAD","Father Name":"SHER MOHAMMAD","PEN":"21462131491","DOB":"02-03-2012","Mobile":"9333666660","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"95","Student Name":"SAJAD KHAN","Father Name":"AMJAD KHAN","PEN":"21570926087","DOB":"11-01-2012","Mobile":"9333666666","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"96","Student Name":"SAMIUDDIN HUSSAIN","Father Name":"EKBAL HOSSAIN","PEN":"21650386012","DOB":"12-01-2013","Mobile":"9333666000","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"97","Student Name":"SK REZWAN","Father Name":"SK TAJUDDIN","PEN":"21783341284","DOB":"30-01-2012","Mobile":"9614150019","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"98","Student Name":"SK SAMIRUDDIN","Father Name":"LATE SK SAMSUDDIN","PEN":"22885585189","DOB":"10-02-2013","Mobile":"9333122620","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"99","Student Name":"SK ZIYA HASAN","Father Name":"SK ISLAM","PEN":"21434028182","DOB":"26-10-2012","Mobile":"7364906123","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"100","Student Name":"SYED SAAD HUSSAIN","Father Name":"KAFALAT HUSSAIN","PEN":"21613125557","DOB":"20-08-2012","Mobile":"8346877270","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"101","Student Name":"TAUSIF ANSARI","Father Name":"MD ISLAM","PEN":"21440333228","DOB":"19-09-2012","Mobile":"","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"102","Student Name":"ZEESHAN","Father Name":"ALAMGIR","PEN":"23282875648","DOB":"01-01-2012","Mobile":"7418877355","CLASS":"VIII","SEC":"B"},
+            {"Sl. No.":"1","Student Name":"AFAAN AHMAD KHAN","Father Name":"IMRAN AHMAD KHAN","PEN":"21688291102","DOB":"18-10-2011","Mobile":"8167785414","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"2","Student Name":"AMAN SK","Father Name":"LUKMAN SK","PEN":"21525351533","DOB":"09-10-2011","Mobile":"9333666660","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"3","Student Name":"ANZAFUDDIN","Father Name":"MD FAIZUDDIN","PEN":"21559138380","DOB":"03-02-2012","Mobile":"8967263896","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"4","Student Name":"AYAN KHAN","Father Name":"SALIM KHAN","PEN":"21784991865","DOB":"17-05-2013","Mobile":"8670775952","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"5","Student Name":"AZHAN SHAHID","Father Name":"MD SHAHID","PEN":"21649475974","DOB":"03-12-2011","Mobile":"7029571261","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"6","Student Name":"KAMRAN ALI SHA","Father Name":"HASRAT SHA","PEN":"21709731013","DOB":"24-08-2011","Mobile":"8250809118","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"7","Student Name":"MD ABBAS KHAN","Father Name":"NASIM KHAN","PEN":"21548492469","DOB":"05-08-2011","Mobile":"9333666660","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"8","Student Name":"MD ADDIL RASHID","Father Name":"MD AKHTAR HUSSAIN","PEN":"21573424099","DOB":"11-02-2012","Mobile":"9333666660","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"9","Student Name":"MD AMAN","Father Name":"MD SALAUDDIN","PEN":"21778374013","DOB":"20-09-2010","Mobile":"9333666600","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"10","Student Name":"MD ARBAZ","Father Name":"MD SARFARAJ","PEN":"21501914742","DOB":"10-04-2010","Mobile":"9134340693","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"11","Student Name":"MD ATHAR ALAM","Father Name":"MD MANSOOR ALAM","PEN":"21618880357","DOB":"26-01-2012","Mobile":"9832871472","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"12","Student Name":"MD ATIF KHAN","Father Name":"TAUFIQUE KHAN","PEN":"21584422903","DOB":"25-07-2011","Mobile":"7365985795","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"13","Student Name":"MD DANISH KHAN","Father Name":"HASRUL KHAN","PEN":"21600626583","DOB":"09-08-2011","Mobile":"9333666660","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"14","Student Name":"MD EZAZ RIZWAN","Father Name":"RIZWANUL HAQUE","PEN":"21622385354","DOB":"08-09-2011","Mobile":"9333666600","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"15","Student Name":"MD IMAN SAIYAD","Father Name":"MD TAJUDDIN SAIYAD","PEN":"21620085275","DOB":"03-08-2011","Mobile":"9333666662","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"16","Student Name":"MD ISTIAQUE ALAM","Father Name":"MD NASIM","PEN":"21431462334","DOB":"28-10-2011","Mobile":"9378370790","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"17","Student Name":"MD JUNED ANSARI","Father Name":"MD MAKHRUDDIN ANSARI","PEN":"21703140622","DOB":"11-06-2011","Mobile":"8927520215","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"18","Student Name":"MD KAIF ANSARI","Father Name":"MD FIROJ","PEN":"21510164072","DOB":"09-08-2011","Mobile":"9832709695","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"19","Student Name":"MD KAISAR","Father Name":"MD ASARAF","PEN":"21612190697","DOB":"08-06-2011","Mobile":"9333666660","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"20","Student Name":"MD KAMRAN","Father Name":"MD JAWED","PEN":"21548588055","DOB":"19-03-2011","Mobile":"9800332117","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"21","Student Name":"MD MAZHAN ISLAM","Father Name":"AKHTER ANSARI","PEN":"21620450802","DOB":"25-03-2011","Mobile":"9333666660","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"22","Student Name":"MD MOHSIN HUSSAIN","Father Name":"MD MIRAJ","PEN":"21444625480","DOB":"09-12-2010","Mobile":"9332520412","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"23","Student Name":"MD OMAIR","Father Name":"MOHAMMAD AJMAL","PEN":"21629714873","DOB":"08-02-2011","Mobile":"8609153799","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"24","Student Name":"MD RAHAMAN","Father Name":"ANWAR","PEN":"21718397928","DOB":"19-05-2011","Mobile":"6297199890","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"25","Student Name":"MD RIZWAN ANSARI","Father Name":"ZAHID ANSARI","PEN":"21550307061","DOB":"26-06-2010","Mobile":"9126058022","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"26","Student Name":"MD SAHKIR KHAN","Father Name":"MD SAMSUL KHAN","PEN":"21612908084","DOB":"08-01-2012","Mobile":"9333666660","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"27","Student Name":"MD SHAHZADA ANSARI","Father Name":"MD SALAUDDIN ANSARI","PEN":"21581027337","DOB":"14-05-2011","Mobile":"9832606841","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"28","Student Name":"MD YAQUB KHAN","Father Name":"YUSUF KHAN","PEN":"21744868784","DOB":"16-01-2012","Mobile":"9749629895","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"29","Student Name":"MD ZAID QURAISHI","Father Name":"MD SHAKIL QURAISHI","PEN":"21562558816","DOB":"15-08-2011","Mobile":"9378197063","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"30","Student Name":"MD ZUNAID RAZA","Father Name":"MD JAMIL","PEN":"21705514521","DOB":"11-10-2011","Mobile":"9330760321","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"31","Student Name":"MOHAMMAD ANSARI","Father Name":"REJAUL ANSARI","PEN":"21799230787","DOB":"27-07-2010","Mobile":"","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"32","Student Name":"PARBEZ ALAM","Father Name":"MD RAKIB","PEN":"21617595071","DOB":"14-07-2011","Mobile":"9333666660","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"33","Student Name":"SARFARAZ KHAN","Father Name":"NISHAR KHAN","PEN":"21566527069","DOB":"04-04-2011","Mobile":"7047790883","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"34","Student Name":"SK ARMAN","Father Name":"SULEMAN SEKH","PEN":"21691580638","DOB":"02-06-2011","Mobile":"8167316247","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"35","Student Name":"UMAIR SHAHJADA","Father Name":"MD SHAHJADA","PEN":"23620297405","DOB":"03-05-2011","Mobile":"7001334717","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"36","Student Name":"WASIM SHEIKH","Father Name":"SHAMIM KHAN","PEN":"21562880807","DOB":"10-01-2011","Mobile":"8116956182","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"37","Student Name":"ZAHID KHAN","Father Name":"RABIUL KHAN","PEN":"21580663571","DOB":"18-09-2011","Mobile":"9333662669","CLASS":"IX","SEC":"A"},
+            {"Sl. No.":"38","Student Name":"AFSAR SHAH","Father Name":"ASRAF SHAH","PEN":"21459102906","DOB":"11-11-2011","Mobile":"9333666660","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"39","Student Name":"ANMOOL ALAM","Father Name":"MAQUSOOD ALAM","PEN":"21714674076","DOB":"27-10-2011","Mobile":"6296168673","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"40","Student Name":"ARSHAD ALI","Father Name":"MD SALIM","PEN":"21723987152","DOB":"01-11-2011","Mobile":"9091020677","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"41","Student Name":"ASGAR HUSSAIN","Father Name":"ANWAR HUSSAIN","PEN":"21495766864","DOB":"01-10-2011","Mobile":"7478811021","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"42","Student Name":"EZAZ KHAN","Father Name":"ZOZ JABBAR","PEN":"21719279114","DOB":"10-07-2013","Mobile":"9333666660","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"43","Student Name":"FAIZAN QURESHI","Father Name":"MD SHYAM QURESHI","PEN":"21584972036","DOB":"26-04-2010","Mobile":"9333666660","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"44","Student Name":"FARDIN KHAN","Father Name":"MD FARID KHAN","PEN":"21685024013","DOB":"29-05-2011","Mobile":"7384934280","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"45","Student Name":"FARID ANSARI","Father Name":"AFROZ ANSARI","PEN":"21687712005","DOB":"16-02-2011","Mobile":"7797070029","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"46","Student Name":"FAZAR KHAN","Father Name":"MANSUR KHAN","PEN":"21620095774","DOB":"01-09-2011","Mobile":"9333666660","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"47","Student Name":"LARAIB ARFIN","Father Name":"RASHID KHAN","PEN":"21531061802","DOB":"10-11-2011","Mobile":"9333453895","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"48","Student Name":"MD AAMIR KHAN","Father Name":"MD PARWEZ KHAN","PEN":"21456622310","DOB":"12-05-2011","Mobile":"6289534382","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"49","Student Name":"MD ANISH","Father Name":"MD SERAJ ALAM","PEN":"21468420551","DOB":"24-09-2011","Mobile":"9134819765","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"50","Student Name":"MD ARIYAN KHAN","Father Name":"KALIM KHAN","PEN":"21560439736","DOB":"31-12-2012","Mobile":"8116890573","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"51","Student Name":"MD ARSALAN KHAN","Father Name":"MOHIT KHAN","PEN":"23369166591","DOB":"04-04-2011","Mobile":"8617411126","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"52","Student Name":"MD ASAD","Father Name":"MD WASIM","PEN":"21685632501","DOB":"06-12-2012","Mobile":"8100593238","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"53","Student Name":"MD AYAN QURAISHI","Father Name":"MD KALAM QURAISHI","PEN":"21517330678","DOB":"01-09-2011","Mobile":"8170076154","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"54","Student Name":"MD AZHAR","Father Name":"MD ASLAM","PEN":"21505682319","DOB":"09-11-2011","Mobile":"9333690470","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"55","Student Name":"MD HASAN","Father Name":"LATE SAJJAD","PEN":"21772201716","DOB":"17-12-2009","Mobile":"8372802482","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"56","Student Name":"MD JISHAN","Father Name":"MD OSIM","PEN":"21451223732","DOB":"02-11-2011","Mobile":"9333666660","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"57","Student Name":"MD KAMIL KHAN","Father Name":"MD FIROZ KHAN","PEN":"21779141514","DOB":"10-10-2010","Mobile":"8420882951","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"58","Student Name":"MD MIZAN ANSARI","Father Name":"MD ZAKIR ANSARI","PEN":"21631125585","DOB":"07-07-2011","Mobile":"9999999999","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"59","Student Name":"MD MURSALEEM","Father Name":"MD SARWAR KHAN","PEN":"21529875725","DOB":"19-09-2012","Mobile":"7407816951","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"60","Student Name":"MD REHAN","Father Name":"MD EBRAR","PEN":"21666229548","DOB":"11-08-2010","Mobile":"7001555195","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"61","Student Name":"MD REHAN ALAM","Father Name":"MD SAJJAD","PEN":"21465054094","DOB":"18-10-2010","Mobile":"9333666660","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"62","Student Name":"MD SABIR KHAN","Father Name":"SAMSER KHAN","PEN":"22822823544","DOB":"22-05-2011","Mobile":"9382949186","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"63","Student Name":"MD SAHIL","Father Name":"MD SHAHID","PEN":"21527467253","DOB":"11-02-2012","Mobile":"9333666660","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"64","Student Name":"MD SAJJAD MD SHAHID SK","Father Name":"MD SHAHID SK","PEN":"22082239876","DOB":"07-03-2013","Mobile":"9062848478","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"65","Student Name":"MD SAQIB AFZAL","Father Name":"MUDASSAR ALI","PEN":"21671332521","DOB":"16-07-2011","Mobile":"9641756991","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"66","Student Name":"MD SAUBAN ABDULLAH","Father Name":"ABDUL KADIR","PEN":"21463405561","DOB":"14-02-2012","Mobile":"8617629836","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"67","Student Name":"MD SAZAD ANSARI","Father Name":"MD WAZIR ANSARI","PEN":"21560265971","DOB":"19-03-2011","Mobile":"8710020585","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"68","Student Name":"MD SOHAIL KHAN","Father Name":"MD SONU KHAN","PEN":"21665988429","DOB":"17-10-2009","Mobile":"8350020281","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"69","Student Name":"MD TAUFIQUE KHAN","Father Name":"MD KHALIL KHAN","PEN":"21455158899","DOB":"24-08-2011","Mobile":"8906686801","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"70","Student Name":"MD WASIM","Father Name":"MD SAMIM","PEN":"21675737290","DOB":"26-07-2011","Mobile":"6294387330","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"71","Student Name":"MD ZAID","Father Name":"MD EKBAL","PEN":"21752324015","DOB":"19-07-2011","Mobile":"9832140928","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"72","Student Name":"MEHTAB SHAH","Father Name":"SHABBAR SHAH","PEN":"21777085205","DOB":"04-03-2011","Mobile":"8016123632","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"73","Student Name":"MOHAMMAD ISTAK KHAN","Father Name":"MD MUTAHAR KHAN","PEN":"21470151111","DOB":"16-01-2010","Mobile":"9907106613","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"74","Student Name":"MOHD FARHAD","Father Name":"MOHD KAMRUDDIN","PEN":"20696917032","DOB":"16-05-2011","Mobile":"9312761651","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"75","Student Name":"RAJA KHAN","Father Name":"SAHIBA KHAN","PEN":"21493316806","DOB":"05-11-2010","Mobile":"9333666660","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"76","Student Name":"REHAN ANSARI","Father Name":"WAKIL ANSARI","PEN":"21608369408","DOB":"09-09-2011","Mobile":"8116178719","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"77","Student Name":"SABIL ADAN ANSARI","Father Name":"MD NAJMUL ISLAM","PEN":"21616111326","DOB":"06-12-2011","Mobile":"8617444912","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"78","Student Name":"SALAM SEKH","Father Name":"KALAM SHEKH","PEN":"21772098806","DOB":"20-10-2011","Mobile":"9333666660","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"79","Student Name":"SHAHID KHAN","Father Name":"MD MUSTAK KHAN","PEN":"21593355022","DOB":"28-10-2011","Mobile":"7908378701","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"80","Student Name":"SHAHID KHAN","Father Name":"MAQSOOD KHAN","PEN":"21696206678","DOB":"24-01-2011","Mobile":"9333666660","CLASS":"IX","SEC":"B"},
+            {"Sl. No.":"1","Student Name":"AABID RAZA","Father Name":"ASGAR SHAH","PEN":"21514008599","DOB":"15-09-2010","Mobile":"9333666660","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"2","Student Name":"AAISH RAJA KHAN","Father Name":"MD RAJA KISHAR ALAIS MD RAJA KAISAR KHAN","PEN":"21731405794","DOB":"04-09-2010","Mobile":"9333666660","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"3","Student Name":"AHMAD RAJA QADRI","Father Name":"KAMAL KHAN","PEN":"21534925248","DOB":"18-09-2010","Mobile":"9932589326","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"4","Student Name":"AKIB SHAH","Father Name":"HAIDAR ALI","PEN":"21723515322","DOB":"17-11-2010","Mobile":"9333666660","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"5","Student Name":"AMAN ALAM","Father Name":"MANOWAR ALAM","PEN":"21666842042","DOB":"13-12-2009","Mobile":"9333666660","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"6","Student Name":"ARMAN SIDDIQUI","Father Name":"MOHAMMAD AFROZ SIDDIQUI","PEN":"21449287495","DOB":"06-02-2011","Mobile":"9091854978","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"7","Student Name":"MD AARIF ALAM","Father Name":"MD DIL ALAM","PEN":"21477259671","DOB":"09-08-2009","Mobile":"8509103940","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"8","Student Name":"MD ABDUL SHARIQUE","Father Name":"MD AKBAR ALI","PEN":"21687821040","DOB":"09-01-2011","Mobile":"8944900179","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"9","Student Name":"MD AFROZ","Father Name":"MD ASGHAR","PEN":"21708556411","DOB":"30-08-2010","Mobile":"8250635703","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"10","Student Name":"MD AHASAN","Father Name":"GUDDU ALIAS LAL MOHAMMAD","PEN":"21459087680","DOB":"08-10-2010","Mobile":"","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"11","Student Name":"MD AJMAT ANSARI","Father Name":"MD MOINUDDIN","PEN":"21474381187","DOB":"24-03-2009","Mobile":"9614955878","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"12","Student Name":"MD ALI HUSSAIN","Father Name":"MD YASIN ANSARI","PEN":"21708035797","DOB":"06-05-2010","Mobile":"7864955762","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"13","Student Name":"MD ALTAMAS","Father Name":"MD FAHIM","PEN":"21493266818","DOB":"11-07-2011","Mobile":"7363976587","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"14","Student Name":"MD ALTAMAS REYAZ","Father Name":"MD REYAZUDDIN","PEN":"21460574378","DOB":"29-11-2009","Mobile":"9832223503","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"15","Student Name":"MD AQIB","Father Name":"MD MUKHTAR","PEN":"21709393132","DOB":"24-11-2007","Mobile":"","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"16","Student Name":"MD ARIS","Father Name":"MD RAJU KHAN","PEN":"21557384344","DOB":"10-03-2010","Mobile":"9064407538","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"17","Student Name":"MD DISHAN KHAN","Father Name":"IBRAR KHAN","PEN":"21777059002","DOB":"26-03-2010","Mobile":"7865915864","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"18","Student Name":"MD FAIZAN KHAN","Father Name":"MD AZAD KHAN","PEN":"21702712912","DOB":"08-02-2010","Mobile":"9333666660","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"19","Student Name":"MD FARHAN","Father Name":"MD FIROZ","PEN":"21559965150","DOB":"20-12-2010","Mobile":"9333666660","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"20","Student Name":"MD IMRAN","Father Name":"MD SAKIL","PEN":"21557086708","DOB":"03-06-2010","Mobile":"9333666660","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"21","Student Name":"MD RIZWAN","Father Name":"MD IMTIAZ","PEN":"21559681734","DOB":"03-01-2010","Mobile":"9933436844","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"22","Student Name":"MD RIZWAN","Father Name":"JAINUL ABEDIN","PEN":"21436108215","DOB":"08-11-2010","Mobile":"9091604456","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"23","Student Name":"MD SAHADAT","Father Name":"MD SOYEB","PEN":"23295194565","DOB":"26-01-2010","Mobile":"9647963687","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"24","Student Name":"MD SAHZADA","Father Name":"MD IRSHAD","PEN":"21534660701","DOB":"09-05-2010","Mobile":"8918104274","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"25","Student Name":"MD SALMAN ANSARI","Father Name":"MD JAHANGIR ANSARI","PEN":"21450890521","DOB":"24-12-2010","Mobile":"6294503846","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"26","Student Name":"MD SHABAN HOQUE","Father Name":"MD SHAMSUL HOQUE","PEN":"21595614912","DOB":"28-06-2010","Mobile":"9091597511","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"27","Student Name":"MD SHAHZAD","Father Name":"NOUSAD","PEN":"21703528877","DOB":"07-08-2009","Mobile":"9144687171","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"28","Student Name":"MD SHAKLAIN","Father Name":"MD BASIR KHAN","PEN":"21511044296","DOB":"20-09-2009","Mobile":"9333156057","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"29","Student Name":"MD SHARIQUE ANSARI","Father Name":"MD IMRAN ANSARI","PEN":"21605759637","DOB":"26-01-2011","Mobile":"9933035138","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"30","Student Name":"MD SUFIAN","Father Name":"MD SAYEED AKHTER","PEN":"21443280141","DOB":"11-05-2009","Mobile":"9563607129","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"31","Student Name":"MD TOUKIR SHAH","Father Name":"MD YUSUF SHAH","PEN":"21671709326","DOB":"09-06-2010","Mobile":"6297564552","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"32","Student Name":"MD ZULFIKAR","Father Name":"MD IQBAL","PEN":"21648565249","DOB":"05-02-2010","Mobile":"7865990688","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"33","Student Name":"MOSTAKIM KHAN","Father Name":"HALIM KHAN","PEN":"21735611621","DOB":"11-02-2011","Mobile":"9093780257","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"34","Student Name":"SEIKH AMEER HAMZAH","Father Name":"MD ABBASH","PEN":"21561726849","DOB":"21-04-2010","Mobile":"9332409399","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"35","Student Name":"SK AESHAN","Father Name":"MD LUKMAN SEKH","PEN":"21692693063","DOB":"21-04-2010","Mobile":"9002509245","CLASS":"X","SEC":"A"},
+            {"Sl. No.":"36","Student Name":"AAMAN AHMED","Father Name":"MD MUMTAZ AHMED","PEN":"21624215123","DOB":"10-09-2010","Mobile":"9333666660","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"37","Student Name":"AHMED QURAISHI","Father Name":"ASGAR QURAISHI","PEN":"21562532145","DOB":"25-06-2010","Mobile":"8927390217","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"38","Student Name":"AKIB RAJA","Father Name":"MD NAJIR ANSARI","PEN":"21504892294","DOB":"07-12-2010","Mobile":"9091658498","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"39","Student Name":"ANAS RAZA","Father Name":"MD KALAM","PEN":"23317206190","DOB":"23-03-2010","Mobile":"8536883813","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"40","Student Name":"ANNOOR RASHID","Father Name":"MD KHURSHID ALAM","PEN":"21710963987","DOB":"08-03-2010","Mobile":"8798133634","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"41","Student Name":"AQDUSH HAMZA SAIF","Father Name":"SAIFUL ISLAM","PEN":"21478437396","DOB":"12-02-2011","Mobile":"9332933979","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"42","Student Name":"ARKAM IQBAL","Father Name":"MD AMAN ANSARI","PEN":"21601524466","DOB":"09-04-2011","Mobile":"9832284812","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"43","Student Name":"ASHIYA PARWEEN","Father Name":"MD KAMAL KHAN","PEN":"21783897151","DOB":"04-10-2010","Mobile":"7699885386","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"44","Student Name":"ATHAR ALI KHAN","Father Name":"ALLI HUSSAIN KHAN","PEN":"21679255153","DOB":"30-06-2010","Mobile":"7001281813","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"45","Student Name":"AYMAAN AL SULAIMAN","Father Name":"MOHAMMED SULAIMAN","PEN":"21540817099","DOB":"25-03-2011","Mobile":"9609412093","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"46","Student Name":"FAIZAN KHAN","Father Name":"NASIM KHAN","PEN":"21466980681","DOB":"29-08-2010","Mobile":"7596845240","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"47","Student Name":"FARHAN RAZA","Father Name":"NEYAZ AHMED","PEN":"21564906836","DOB":"11-04-2010","Mobile":"8918380393","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"48","Student Name":"FARHAN SALIM","Father Name":"HAFIZE ATAUR RAHMAN","PEN":"21733445860","DOB":"01-01-2011","Mobile":"9134344334","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"49","Student Name":"GULAB ALI KHAN","Father Name":"MD UMAR","PEN":"21721705366","DOB":"13-12-2010","Mobile":"9333666660","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"50","Student Name":"GULAM FARID ALAM","Father Name":"IMTIYAZ HUSSAIN","PEN":"21706448103","DOB":"15-12-2010","Mobile":"7047158031","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"51","Student Name":"HAMZA MAZ","Father Name":"MD SOHAIL AKHTAR","PEN":"21700556204","DOB":"09-05-2010","Mobile":"7478041205","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"52","Student Name":"MD ABDUL RAHMAN","Father Name":"MD NAUSHAD","PEN":"21497011162","DOB":"13-10-2010","Mobile":"7718228422","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"53","Student Name":"MD ABYAZ SARWAR","Father Name":"GHULAM SARWAR","PEN":"21591781381","DOB":"20-07-2010","Mobile":"9832501005","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"54","Student Name":"MD ADEEL","Father Name":"MD SHAKEEL","PEN":"21590985184","DOB":"14-11-2010","Mobile":"9832285259","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"55","Student Name":"MD AFZAL KHAN","Father Name":"MD NIZAM KHAN","PEN":"21438120991","DOB":"09-11-2010","Mobile":"9144695522","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"56","Student Name":"MD ALI HUSSAIN","Father Name":"ABDUL HASIM","PEN":"21501389461","DOB":"05-11-2010","Mobile":"9538087579","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"57","Student Name":"MD ALTAMAS","Father Name":"MD SHAMIM","PEN":"21784171678","DOB":"28-02-2011","Mobile":"8944904155","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"58","Student Name":"MD ARHAN","Father Name":"NISHAR ALAM","PEN":"21702342673","DOB":"15-05-2011","Mobile":"9333666660","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"59","Student Name":"MD ARMAN KHAN","Father Name":"PAPPU KHAN","PEN":"21615550227","DOB":"10-06-2010","Mobile":"7074800241","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"60","Student Name":"MD AYAZ","Father Name":"MD ZAFAR ALAM","PEN":"21457993411","DOB":"23-02-2010","Mobile":"9932696066","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"61","Student Name":"MD FARHAN ANSARI","Father Name":"MD NAUSHAD","PEN":"21553690474","DOB":"09-06-2009","Mobile":"9832247607","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"62","Student Name":"MD GHULAM MOHIUDDIN","Father Name":"MD KALIM","PEN":"21713348233","DOB":"30-12-2010","Mobile":"9883769611","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"63","Student Name":"MD IRFAN ALAM","Father Name":"MD AFZAL","PEN":"21551475767","DOB":"10-06-2009","Mobile":"8927259436","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"64","Student Name":"MD JISHAN ANSARI","Father Name":"MD SHAHABUDDIN","PEN":"21538412763","DOB":"18-10-2010","Mobile":"9563111611","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"65","Student Name":"MD MUBARAK","Father Name":"MD NAUSHAD","PEN":"21704146200","DOB":"13-10-2010","Mobile":"8653118448","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"66","Student Name":"MD NOMAN ABDULLAH","Father Name":"ABDUL QADIR","PEN":"21735962066","DOB":"08-09-2010","Mobile":"8617629836","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"67","Student Name":"MD SAHIL ANSARI","Father Name":"MD SHAMIM ANSARI","PEN":"21443718556","DOB":"30-11-2010","Mobile":"7908568909","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"68","Student Name":"MD SALMAN","Father Name":"MD TAUQEER","PEN":"21468052206","DOB":"25-10-2010","Mobile":"9547533144","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"69","Student Name":"MD SAMIM","Father Name":"MD WALIULLAH","PEN":"21491712668","DOB":"08-04-2010","Mobile":"8343073902","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"70","Student Name":"MD SARFARAZ SHA","Father Name":"MEHABOOB SHA","PEN":"21724607322","DOB":"09-02-2010","Mobile":"7074028822","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"71","Student Name":"MD SOHIL KHAN","Father Name":"MD GULAB","PEN":"21571758553","DOB":"22-09-2010","Mobile":"8768548268","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"72","Student Name":"MD SUBHAN","Father Name":"MD SHADAB HUSSAIN","PEN":"21464099231","DOB":"22-07-2011","Mobile":"7679392274","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"73","Student Name":"MOINUDDIN AJMARI","Father Name":"MD KAMALUDDIN","PEN":"21528733271","DOB":"18-04-2009","Mobile":"9749273485","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"74","Student Name":"MUHAMMAD JUNAID","Father Name":"MUHAMMAD JAMAL","PEN":"21648718242","DOB":"19-08-2011","Mobile":"9832251164","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"75","Student Name":"SAQUIB HUSSAIN QURESHI","Father Name":"MD ALTAF HUSSAIN","PEN":"21496855638","DOB":"28-07-2010","Mobile":"9333666600","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"76","Student Name":"SEKH SAJID ALI","Father Name":"SHAMSHER ALI","PEN":"21713993954","DOB":"02-03-2010","Mobile":"7363890205","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"77","Student Name":"SHEIKH AHMAD MEEZAN","Father Name":"MD MAHTAB ALAM","PEN":"21745734496","DOB":"16-09-2010","Mobile":"8116983648","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"78","Student Name":"SUHAIL","Father Name":"NASIM SEKH","PEN":"21662244704","DOB":"25-02-2010","Mobile":"8972597222","CLASS":"X","SEC":"B"},
+            {"Sl. No.":"79","Student Name":"NASRIN KHATOON","Father Name":"MD ZAHID HUSSAIN","PEN":"21772084792","DOB":"12-01-2010","Mobile":"7908202897","CLASS":"X","SEC":"C"},
+            {"Sl. No.":"1","Student Name":"AABISH ALAM","Father Name":"LATE AKHTAR ALAM","PEN":"21489776305","DOB":"18-08-2009","Mobile":"9563368366","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"2","Student Name":"ABDULLAH","Father Name":"ABDUL QUDDOUS","PEN":"21455173753","DOB":"04-06-2009","Mobile":"9800670650","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"3","Student Name":"ABU SAIMAN","Father Name":"KAUSHAR KHAN","PEN":"21601174252","DOB":"17-09-2009","Mobile":"9933593951","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"4","Student Name":"ADIL ANSARI","Father Name":"MD NOORUL ISLAM","PEN":"21468692628","DOB":"17-07-2010","Mobile":"9332486970","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"5","Student Name":"ADNAN REZA","Father Name":"ABDUL ENAM","PEN":"21777908491","DOB":"03-05-2009","Mobile":"9333851513","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"6","Student Name":"AESHA PERWEEN","Father Name":"MD ALAM","PEN":"21500220819","DOB":"10-06-2008","Mobile":"9832992152","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"7","Student Name":"AFRIN PARWEEN","Father Name":"MD PARVEZ","PEN":"21777903843","DOB":"07-04-2009","Mobile":"8348180448","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"8","Student Name":"AISHA PARWEEN","Father Name":"MD SAMSER ANSARI","PEN":"21797466832","DOB":"05-09-2009","Mobile":"9330651275","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"9","Student Name":"AMBARIN FIRDAUS","Father Name":"INTEKHAB ALAM","PEN":"21792589464","DOB":"24-09-2009","Mobile":"7076287590","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"10","Student Name":"ANSHARAH ROUNAQUE","Father Name":"MD NESAR ANSARI","PEN":"21771590948","DOB":"24-05-2009","Mobile":"7699901069","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"11","Student Name":"AQSA PARVEEN","Father Name":"MD ISMAIL","PEN":"21795358445","DOB":"08-08-2010","Mobile":"8116868234","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"12","Student Name":"AYAN ANSARI","Father Name":"DARGAHI MIA","PEN":"21651394623","DOB":"09-06-2008","Mobile":"7319173296","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"13","Student Name":"BELAL NADIM","Father Name":"MD NASIM","PEN":"21633864802","DOB":"13-03-2009","Mobile":"9332520412","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"14","Student Name":"DANIA SHAHENOOR","Father Name":"RUKHSAR ALAM","PEN":"21769064195","DOB":"05-05-2010","Mobile":"9547125918","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"15","Student Name":"DISHAN MUNNA KHAN","Father Name":"MD MUNNA KHAN","PEN":"21465526039","DOB":"12-03-2009","Mobile":"9333909604","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"16","Student Name":"FALAK NAAZ","Father Name":"USMAN KHAN","PEN":"21775456555","DOB":"20-02-2010","Mobile":"8116868225","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"17","Student Name":"FARHAN KHAN","Father Name":"NIZAM KHAN","PEN":"21485966600","DOB":"31-05-2010","Mobile":"9832630003","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"18","Student Name":"FIRDAUS PARWEEN","Father Name":"MD SALIM ANSARI","PEN":"21773357228","DOB":"08-04-2009","Mobile":"7449981191","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"19","Student Name":"HUSSAIN AHMED","Father Name":"MUKTAR AHMED","PEN":"21659948443","DOB":"22-12-2009","Mobile":"8317835708","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"20","Student Name":"INNA KHATOON","Father Name":"MEHARAJ KHAN","PEN":"21780709260","DOB":"09-03-2009","Mobile":"9883404366","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"21","Student Name":"ISRAT JAHAN","Father Name":"AFTAB KHAN","PEN":"21790234650","DOB":"17-11-2009","Mobile":"6294448492","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"22","Student Name":"JANNAT PARWEEN","Father Name":"ISRAIL MIA","PEN":"20574190706","DOB":"01-01-2010","Mobile":"7779954560","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"23","Student Name":"JOYAB ASHIF","Father Name":"ASAF IKBAL ANSARI","PEN":"21453902131","DOB":"24-08-2008","Mobile":"9749162574","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"24","Student Name":"JUNAID KHAN","Father Name":"IMRAN KHAN","PEN":"21796610806","DOB":"16-10-2009","Mobile":"9933440440","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"25","Student Name":"MAHEJABEEN KHATOON","Father Name":"SAHAJADA KHAN","PEN":"21786084688","DOB":"12-02-2009","Mobile":"8972701442","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"26","Student Name":"MAHI PARWEEN","Father Name":"SK MUNNA","PEN":"21783182925","DOB":"27-10-2009","Mobile":"9800824981","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"27","Student Name":"MANTASHA NASIM","Father Name":"MD NASIM","PEN":"21768374569","DOB":"18-10-2009","Mobile":"9593691621","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"28","Student Name":"MD ABDUL RAHAMAN QURASI","Father Name":"MD SAJJAD QURAISHI","PEN":"21485905538","DOB":"06-11-2009","Mobile":"9332456513","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"29","Student Name":"MD ADNAN WASIF","Father Name":"ALTAF ALAM","PEN":"21612974599","DOB":"17-05-2010","Mobile":"9641879901","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"30","Student Name":"MD AFFAN ABDULLAH","Father Name":"ABDUL KADIR","PEN":"21497932818","DOB":"18-10-2009","Mobile":"9531504544","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"31","Student Name":"MD ALHASAN","Father Name":"MD ALAM","PEN":"21675615360","DOB":"10-01-2010","Mobile":"9832992152","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"32","Student Name":"MD ALTAMAS KHAN","Father Name":"NASIM KHAN","PEN":"21471573440","DOB":"22-11-2009","Mobile":"8609443995","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"33","Student Name":"MD AMAN KHAN","Father Name":"MD JAWED KHAN","PEN":"21489390997","DOB":"28-02-2009","Mobile":"7863997925","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"34","Student Name":"MD ANAS KHAN","Father Name":"MD MAJID KHAN","PEN":"21506152506","DOB":"03-10-2009","Mobile":"9614237226","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"35","Student Name":"MD ARMAN","Father Name":"MD ZAFIR","PEN":"21648718597","DOB":"30-12-2009","Mobile":"8515057027","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"36","Student Name":"MD ARMAN","Father Name":"MD AZAD","PEN":"21584169392","DOB":"29-03-2008","Mobile":"8609799123","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"37","Student Name":"MD ASFAQUE KHAN","Father Name":"MD ALI HASAN KHAN","PEN":"21796532899","DOB":"16-02-2010","Mobile":"9134126393","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"38","Student Name":"MD FAIZAN ANSARI","Father Name":"MD NAJIR ANSARI","PEN":"21690592620","DOB":"16-03-2009","Mobile":"9091658498","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"39","Student Name":"MD FAREES AWZAN","Father Name":"MD KHURSHID ALAM","PEN":"21760708770","DOB":"24-06-2009","Mobile":"9749111310","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"40","Student Name":"MD FARHAN","Father Name":"MD RIJWAN","PEN":"21696555185","DOB":"19-03-2010","Mobile":"9126844667","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"41","Student Name":"MD FARHAN KHAN","Father Name":"FIROZ KHAN","PEN":"21884672366","DOB":"17-04-2008","Mobile":"6204219884","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"42","Student Name":"MD HARISH ANSARI","Father Name":"MD IMRAN ANSARI","PEN":"21731400540","DOB":"13-11-2009","Mobile":"9933035138","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"43","Student Name":"MD IMRAN ANSARI","Father Name":"MD KALIM","PEN":"21585112174","DOB":"24-12-2008","Mobile":"8327034834","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"44","Student Name":"MD JAMALUDDIN","Father Name":"MAHAMMAD RAUAF","PEN":"21541362789","DOB":"21-05-2009","Mobile":"8536877295","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"45","Student Name":"MD MUDASSIR KHAN","Father Name":"MD BABAR KHAN","PEN":"21778348710","DOB":"07-12-2007","Mobile":"9798818834","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"46","Student Name":"MD MUSTAQIM KHAN","Father Name":"MD MUSTAQUE KHAN","PEN":"21548637935","DOB":"10-03-2010","Mobile":"9641018359","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"47","Student Name":"MD REHAN","Father Name":"MD PARWEZ","PEN":"21654337732","DOB":"04-09-2009","Mobile":"7865059325","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"48","Student Name":"MD REHAN","Father Name":"JABID ANSARI","PEN":"21456126070","DOB":"06-10-2008","Mobile":"9851234215","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"49","Student Name":"MD REHAN KHAN","Father Name":"MD FIROZ KHAN","PEN":"21473078549","DOB":"21-03-2009","Mobile":"9382988900","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"50","Student Name":"MD REJWAN KHAN","Father Name":"MD JAWED KHAN","PEN":"21770360491","DOB":"11-01-2010","Mobile":"9933901024","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"51","Student Name":"MD SABTEEN","Father Name":"ABUL KAMAL","PEN":"21500896086","DOB":"11-06-2009","Mobile":"9333906105","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"52","Student Name":"MD SADIQUE QURAISHI","Father Name":"MD SHABBIR QURAISHI","PEN":"21588945525","DOB":"06-03-2009","Mobile":"8945893633","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"53","Student Name":"MD SAMEER","Father Name":"MD RAQEEM ALAM","PEN":"21458536740","DOB":"02-07-2008","Mobile":"9874347216","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"54","Student Name":"MD SARFARAZ KHAN","Father Name":"MD SHAMIM KHAN","PEN":"21720450198","DOB":"28-08-2009","Mobile":"8609811502","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"55","Student Name":"MD SHAHNAWAZ HUSSAIN","Father Name":"MD AZAD HUSSAIN","PEN":"21441124219","DOB":"28-05-2010","Mobile":"9832017893","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"56","Student Name":"MD SIBGHATULLAH AHMED","Father Name":"MD EJAZ AHMED","PEN":"21697245701","DOB":"22-04-2009","Mobile":"","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"57","Student Name":"MD SOHAN ANSARI","Father Name":"MD SUBHAN","PEN":"21791629578","DOB":"10-09-2009","Mobile":"8509892151","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"58","Student Name":"MD SUFIYAN","Father Name":"MD NAJRUL ALI","PEN":"23210628552","DOB":"03-09-2008","Mobile":"9932795618","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"59","Student Name":"MD WAHID ANSARI","Father Name":"MD SAGIR ANSARI","PEN":"21577596752","DOB":"20-01-2010","Mobile":"7477843792","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"60","Student Name":"MD ZISHAN","Father Name":"SAMSHAD AHAMED","PEN":"21518560849","DOB":"22-03-2010","Mobile":"9641598415","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"61","Student Name":"MEHRAB KHAN","Father Name":"FARUK KHAN","PEN":"21479569440","DOB":"21-08-2009","Mobile":"9831530309","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"62","Student Name":"MISBA ERAM","Father Name":"QUAMRUDDIN ALI AHMED","PEN":"21787528713","DOB":"18-01-2010","Mobile":"9474485926","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"63","Student Name":"MOHAMMAD QUAMAR","Father Name":"MD SHAMIM","PEN":"21523992114","DOB":"10-09-2009","Mobile":"9312761651","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"64","Student Name":"MOHD HAMMAAD QUMAR","Father Name":"MOHD KAMRUDDIN","PEN":"23293862969","DOB":"20-03-2009","Mobile":"9312761651","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"65","Student Name":"NABEEL AREZ ANSARI","Father Name":"MD NAJMUL ISLAM","PEN":"21587708899","DOB":"24-03-2009","Mobile":"8617444912","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"66","Student Name":"NAQSH KOUNAIN","Father Name":"MD IFTEKHAR ALAM","PEN":"21782448436","DOB":"04-04-2009","Mobile":"8102108021","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"67","Student Name":"NASREEN PARWEEN","Father Name":"MD HASRUDDIN ALAM","PEN":"21496339559","DOB":"17-08-2006","Mobile":"8527414519","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"68","Student Name":"NAZIA KHATOON","Father Name":"MUMTAZ ALAM","PEN":"21466611617","DOB":"06-12-2005","Mobile":"7364004318","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"69","Student Name":"NAZIA PARWEEN","Father Name":"MD NEMATULLA","PEN":"21798396738","DOB":"02-07-2009","Mobile":"6291206064","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"70","Student Name":"NEKHAT PARWEEN","Father Name":"MD SAMSHER ALAM","PEN":"21772732989","DOB":"19-08-2009","Mobile":"8942999966","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"71","Student Name":"NIKHAT KHATOON","Father Name":"MD IMTIAJ ANSARI","PEN":"21777462270","DOB":"12-08-2009","Mobile":"8972868903","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"72","Student Name":"NIKHAT NAAZ","Father Name":"MD ARIF ANSARI","PEN":"21787795986","DOB":"17-02-2010","Mobile":"8670179153","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"73","Student Name":"NISHBA PARVEEN","Father Name":"MD SAJJAD HUSSAIN","PEN":"21773647312","DOB":"13-05-2009","Mobile":"9333414973","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"74","Student Name":"NOMAAN RAZA","Father Name":"JUNED KHAN","PEN":"21517113852","DOB":"10-12-2009","Mobile":"8167795171","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"75","Student Name":"PARWEZ ALAM","Father Name":"MD MUKTAR","PEN":"21535337998","DOB":"07-09-2010","Mobile":"7318634924","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"76","Student Name":"QAINAT FATMA","Father Name":"MD BABAR SK","PEN":"21799456207","DOB":"22-04-2010","Mobile":"9641230058","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"77","Student Name":"RAHIL SAIKH","Father Name":"SK JAWED","PEN":"21674199132","DOB":"08-03-2008","Mobile":"9641705759","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"78","Student Name":"REHAN ALI","Father Name":"GULAB SHAH","PEN":"21602144681","DOB":"07-01-2010","Mobile":"6294103595","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"79","Student Name":"RIDA ARFIN ANSARI","Father Name":"MD KAMRUL ANSARI","PEN":"21776331103","DOB":"10-11-2010","Mobile":"8906123001","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"80","Student Name":"ROUNAQUE PARWEEN","Father Name":"SABIR QURAISHI","PEN":"21777477781","DOB":"03-11-2008","Mobile":"8617361118","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"81","Student Name":"ROZY KHATOON","Father Name":"SK SAMIM","PEN":"21794152667","DOB":"13-05-2009","Mobile":"9091049071","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"82","Student Name":"RUKHSAR KHATOON","Father Name":"NOUSAD ALAM","PEN":"21764402812","DOB":"26-09-2009","Mobile":"9002368019","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"83","Student Name":"SAIFUDDIN KHAN","Father Name":"FAKHARUDDIN MAHAMMAD","PEN":"21697210231","DOB":"17-12-2009","Mobile":"8101260441","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"84","Student Name":"SAIRA PARWEEN","Father Name":"JAN ALI SEKH","PEN":"20946269228","DOB":"01-04-2010","Mobile":"8391085077","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"85","Student Name":"SAMA PARVEEN","Father Name":"MD SAMIM HUSSAN","PEN":"20539835954","DOB":"31-12-2010","Mobile":"6296132553","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"86","Student Name":"SANIA ASLAM","Father Name":"MD ASLAM","PEN":"21792509458","DOB":"07-07-2009","Mobile":"7074890441","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"87","Student Name":"SEKH GULFAM","Father Name":"MOTIBUL SEKH","PEN":"21522679086","DOB":"21-09-2008","Mobile":"9635057715","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"88","Student Name":"SK SAIFULLA","Father Name":"SK NASRUL","PEN":"21672206571","DOB":"04-07-2009","Mobile":"8436460406","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"89","Student Name":"S M IMTIYAZ","Father Name":"S M ARMAN","PEN":"21573077940","DOB":"10-06-2010","Mobile":"6295159625","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"90","Student Name":"SNEHA KHATUN","Father Name":"EKRAMUL KHAN","PEN":"21532014290","DOB":"21-06-2009","Mobile":"8967089610","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"91","Student Name":"SULEMAN KHAN","Father Name":"AKHTAR KHAN","PEN":"21561823456","DOB":"20-06-2009","Mobile":"8918486633","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"92","Student Name":"SUMERA SIDDIQUI","Father Name":"SAQLAIN HAIDER","PEN":"21778944772","DOB":"24-08-2009","Mobile":"7872472507","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"93","Student Name":"SYED ASGHAR REZA NOORI","Father Name":"SYED AHMED REZA NOORI","PEN":"21443193156","DOB":"22-06-2009","Mobile":"9434578663","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"94","Student Name":"TAHIRAH MARYAM","Father Name":"IDUL AMIN ANSARI","PEN":"21787985414","DOB":"21-06-2009","Mobile":"9134370541","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"95","Student Name":"TASNEEM PARWEEN","Father Name":"MD ISLAM","PEN":"21786402031","DOB":"18-02-2009","Mobile":"7872447188","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"96","Student Name":"TUBA PARWEEN","Father Name":"USMAN ANSARI","PEN":"21771924870","DOB":"03-06-2009","Mobile":"8536954212","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"97","Student Name":"ZAINAB FIRDOUS","Father Name":"MD AZIM AKHTAR","PEN":"23071694963","DOB":"05-02-2011","Mobile":"9333559018","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"98","Student Name":"ZAINAB KASHIM","Father Name":"KASIMUL HAQUE","PEN":"21764234759","DOB":"27-04-2009","Mobile":"7811038148","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"99","Student Name":"ZANIRA KHATOON","Father Name":"MD SAJID ANSARI","PEN":"20595190470","DOB":"27-01-2008","Mobile":"9593714400","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"100","Student Name":"ZAREEN SAYEEDI","Father Name":"MD SAYEED","PEN":"23286303105","DOB":"04-07-2010","Mobile":"9332151573","CLASS":"XI","SEC":"A"},
+            {"Sl. No.":"1","Student Name":"AFFAN SALIM","Father Name":"HAFIZE ATAUR RAHMAN","PEN":"21676492530","DOB":"24-12-2007","Mobile":"9134344334","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"2","Student Name":"AFSARA FATMA","Father Name":"MD SHAKIL KHAN","PEN":"21769796651","DOB":"13-08-2008","Mobile":"8918024698","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"3","Student Name":"AMAN KHAN","Father Name":"RAJU KHAN","PEN":"21492123002","DOB":"25-01-2008","Mobile":"9002198068","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"4","Student Name":"ANAS KHAN","Father Name":"MD SAJAD KHAN","PEN":"21456389223","DOB":"10-01-2008","Mobile":"9064870933","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"5","Student Name":"AVED ANSARI","Father Name":"SALIM ANSARI","PEN":"21648500304","DOB":"13-12-2008","Mobile":"9434203621","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"6","Student Name":"AYAN AHMED","Father Name":"IZHAR AHMED","PEN":"21590726618","DOB":"10-09-2009","Mobile":"7384846661","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"7","Student Name":"AYAN KHAN","Father Name":"SHABAN KHAN","PEN":"21468148311","DOB":"24-10-2008","Mobile":"8514074290","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"8","Student Name":"DILSHAD KHAN","Father Name":"NAUSHAD KHAN","PEN":"21484710462","DOB":"12-08-2007","Mobile":"8101027183","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"9","Student Name":"ERAM HENA","Father Name":"MD REYAZUDDIN","PEN":"21473720335","DOB":"06-08-2008","Mobile":"8927024477","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"10","Student Name":"FAHAD KHAN","Father Name":"MD IFTEKHARUL HAQUE","PEN":"21534798312","DOB":"16-03-2009","Mobile":"9641991501","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"11","Student Name":"HUMAIRA KHATOON","Father Name":"MD NAIM KHAN","PEN":"21760873844","DOB":"27-06-2008","Mobile":"9641438722","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"12","Student Name":"IRSAD KHAN","Father Name":"SAHABUDDIN KHAN","PEN":"21774170194","DOB":"22-01-2007","Mobile":"8116949626","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"13","Student Name":"KAIF ALI SHAH","Father Name":"HASRAT SHAH","PEN":"21534783712","DOB":"01-11-2006","Mobile":"9339632502","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"14","Student Name":"KAIF QURASHI","Father Name":"FIROZ QURASHI","PEN":"21577074348","DOB":"21-09-2006","Mobile":"7362904688","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"15","Student Name":"KAMIL MALLICK","Father Name":"MOHAMMAD SHAKIL MALLICK","PEN":"21533917610","DOB":"19-05-2007","Mobile":"7363020448","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"16","Student Name":"KAMRAN ANSARI","Father Name":"KAYUM ANSARI","PEN":"21482553822","DOB":"10-10-2008","Mobile":"9153120830","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"17","Student Name":"LAIBA PARVEEN","Father Name":"MD ISLAM","PEN":"21784826999","DOB":"09-03-2008","Mobile":"7872447188","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"18","Student Name":"MD FARHAN KHAN","Father Name":"MD FIROZ KHAN","PEN":"21486295241","DOB":"10-02-2009","Mobile":"9333914402","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"19","Student Name":"MD FAYZAN","Father Name":"KHUDA BAKSH","PEN":"21591237451","DOB":"09-10-2008","Mobile":"8016079299","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"20","Student Name":"MD HASNIN SAHA","Father Name":"IMTIYAZ SAHA","PEN":"21569419833","DOB":"03-01-2009","Mobile":"7319585280","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"21","Student Name":"MD MEHTAB MANSURI","Father Name":"MD MUMTAZ MANSURI","PEN":"21479349801","DOB":"21-07-2008","Mobile":"7318747700","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"22","Student Name":"MD MUKHTAR ALI","Father Name":"MD WAKIL","PEN":"21439114185","DOB":"10-10-2009","Mobile":"9064055915","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"23","Student Name":"MD RUMAN AHMAD","Father Name":"MD AIZAZ AHMAD","PEN":"20758461774","DOB":"11-03-2008","Mobile":"9933498739","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"24","Student Name":"MD SAGIR HUSSAIN","Father Name":"MD SABIR HUSSAIN","PEN":"21697618155","DOB":"29-07-2008","Mobile":"9332695845","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"25","Student Name":"MD SAQUIB SHADAB","Father Name":"MD SAJID","PEN":"21438485179","DOB":"28-07-2007","Mobile":"7477464090","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"26","Student Name":"MD SARFARAZ KHAN","Father Name":"MD SAMID KHAN","PEN":"21625952942","DOB":"12-02-2007","Mobile":"8597216060","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"27","Student Name":"MD SEHRAN ANSARI","Father Name":"MD NASIM AHMED","PEN":"21705896849","DOB":"14-12-2008","Mobile":"9091430070","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"28","Student Name":"MD SHAKIB","Father Name":"MD SAKIL","PEN":"21740631114","DOB":"26-03-2008","Mobile":"8670575449","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"29","Student Name":"MD TASIF","Father Name":"MD DANISH","PEN":"21525383322","DOB":"24-06-2008","Mobile":"9332622740","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"30","Student Name":"MOHAMMAD FAIZ QURAISHI","Father Name":"MD SHABBIR QURAISHI","PEN":"21693548863","DOB":"18-12-2007","Mobile":"9333666660","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"31","Student Name":"PARMEENA KHATOON","Father Name":"SAYEEM KHAN","PEN":"21521882081","DOB":"01-02-2006","Mobile":"9641704900","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"32","Student Name":"SAIF KHAN","Father Name":"MD SAJJAD","PEN":"21585372896","DOB":"12-06-2008","Mobile":"9832566160","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"33","Student Name":"SHAHBAZ ANSARI","Father Name":"MD MUNNA ANSARI","PEN":"21598949606","DOB":"17-07-2008","Mobile":"8609611541","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"34","Student Name":"SHAHEEN KHATOON","Father Name":"MD MUKHTAR KHAN","PEN":"21798842570","DOB":"25-02-2009","Mobile":"9144057537","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"35","Student Name":"SK AMANAT","Father Name":"SK SAMSAD","PEN":"21496837329","DOB":"03-08-2008","Mobile":"8145613396","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"36","Student Name":"SK RAHAN","Father Name":"SK SAMSER","PEN":"21492228850","DOB":"31-08-2008","Mobile":"9339001009","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"37","Student Name":"SOHAIB AKHTER","Father Name":"AKHTER HOSSAIN","PEN":"21561784541","DOB":"25-08-2007","Mobile":"9333197077","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"38","Student Name":"SOHEL KHAN","Father Name":"MD PAPPU KHAN","PEN":"21693868989","DOB":"20-12-2008","Mobile":"8515828974","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"39","Student Name":"TOHID QURESHI","Father Name":"ASGAR QURESHI","PEN":"21496175609","DOB":"08-12-2007","Mobile":"7679800969","CLASS":"XII","SEC":"A"},
+            {"Sl. No.":"40","Student Name":"ZAINAB FIRDOUS","Father Name":"ZAKIR KHAN","PEN":"21795029560","DOB":"17-01-2009","Mobile":"9378161381","CLASS":"XII","SEC":"A"}
+        ];
+
+        // Roman numeral ordering map for accurate Class sorting
+        const ROMAN_ORDER = {
+            'I': 1, 'II': 2, 'III': 3, 'IV': 4, 'V': 5, 'VI': 6,
+            'VII': 7, 'VIII': 8, 'IX': 9, 'X': 10, 'XI': 11, 'XII': 12
+        };
+
+        // Class Badge styling helper
+        const CLASS_COLORS = {
+            'V': 'bg-blue-50 text-blue-700 border-blue-200',
+            'VI': 'bg-cyan-50 text-cyan-700 border-cyan-200',
+            'VII': 'bg-teal-50 text-teal-700 border-teal-200',
+            'VIII': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+            'IX': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+            'X': 'bg-violet-50 text-violet-700 border-violet-200',
+            'XI': 'bg-purple-50 text-purple-700 border-purple-200',
+            'XII': 'bg-rose-50 text-rose-700 border-rose-200'
+        };
+
+        // Application State
+        const state = {
+            rawData: [],
+            filteredData: [],
+            searchQuery: '',
+            selectedClass: '',
+            selectedSec: '',
+            missingMobileOnly: false,
+            sortField: null,
+            sortDirection: 'asc',
+            currentPage: 1,
+            rowsPerPage: 25,
+            activeDatasetName: 'Default Master List'
+        };
+
+        // DOM Elements
+        const els = {
+            searchInput: document.getElementById('searchInput'),
+            clearSearchBtn: document.getElementById('clearSearchBtn'),
+            shortcutBadge: document.getElementById('shortcutBadge'),
+            classFilter: document.getElementById('classFilter'),
+            secFilter: document.getElementById('secFilter'),
+            rowsPerPage: document.getElementById('rowsPerPage'),
+            missingMobileToggle: document.getElementById('missingMobileToggle'),
+            resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+            emptyResetBtn: document.getElementById('emptyResetBtn'),
+            desktopTableBody: document.getElementById('desktopTableBody'),
+            mobileCardsContainer: document.getElementById('mobileCardsContainer'),
+            emptyState: document.getElementById('emptyState'),
+            paginationFooter: document.getElementById('paginationFooter'),
+            paginationControls: document.getElementById('paginationControls'),
+            currentPageLabel: document.getElementById('currentPageLabel'),
+            totalPagesLabel: document.getElementById('totalPagesLabel'),
+            tableStatusText: document.getElementById('tableStatusText'),
+            kpiTotalStudents: document.getElementById('kpiTotalStudents'),
+            kpiTotalClasses: document.getElementById('kpiTotalClasses'),
+            kpiClassRange: document.getElementById('kpiClassRange'),
+            kpiFilteredCount: document.getElementById('kpiFilteredCount'),
+            kpiFilteredPercent: document.getElementById('kpiFilteredPercent'),
+            kpiMissingMobile: document.getElementById('kpiMissingMobile'),
+            activeDatasetBadge: document.getElementById('activeDatasetBadge'),
+            exportCsvBtn: document.getElementById('exportCsvBtn'),
+            csvUploadInput: document.getElementById('csvUploadInput'),
+            printBtn: document.getElementById('printBtn'),
+            // Modal
+            studentModal: document.getElementById('studentModal'),
+            modalBackdrop: document.getElementById('modalBackdrop'),
+            closeModalBtn: document.getElementById('closeModalBtn'),
+            modalDoneBtn: document.getElementById('modalDoneBtn'),
+            modalStudentName: document.getElementById('modalStudentName'),
+            modalClassBadge: document.getElementById('modalClassBadge'),
+            modalSecBadge: document.getElementById('modalSecBadge'),
+            modalFatherName: document.getElementById('modalFatherName'),
+            modalDob: document.getElementById('modalDob'),
+            modalSlNo: document.getElementById('modalSlNo'),
+            modalGlobalIndex: document.getElementById('modalGlobalIndex'),
+            modalPen: document.getElementById('modalPen'),
+            modalCopyPenBtn: document.getElementById('modalCopyPenBtn'),
+            modalMobileContainer: document.getElementById('modalMobileContainer'),
+            modalMobileActions: document.getElementById('modalMobileActions'),
+            // Toast
+            toastNotification: document.getElementById('toastNotification'),
+            toastMessage: document.getElementById('toastMessage')
+        };
+
+        let toastTimeout = null;
+
+        /**
+         * Display brief toast message
+         */
+        function showToast(message) {
+            els.toastMessage.textContent = message;
+            els.toastNotification.classList.remove('translate-y-20', 'opacity-0');
+            els.toastNotification.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                els.toastNotification.classList.remove('translate-y-0', 'opacity-100');
+                els.toastNotification.classList.add('translate-y-20', 'opacity-0');
+            }, 2200);
+        }
+
+        /**
+         * Copy text to clipboard reliably inside iframes/sandboxes
+         */
+        function copyToClipboard(text, label = 'Text') {
+            if (!text) return;
+            try {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                const successful = document.execCommand('copy');
+                document.body.removeChild(textarea);
+                if (successful) {
+                    showToast(`${label} copied: ${text}`);
+                } else {
+                    showToast(`Unable to copy ${label}`);
+                }
+            } catch (err) {
+                console.error('Copy failed:', err);
+                showToast(`Unable to copy ${label}`);
+            }
+        }
+
+        /**
+         * Escape HTML to prevent XSS
+         */
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        /**
+         * Parse DD-MM-YYYY string into comparable timestamp
+         */
+        function parseDobToTimestamp(dobStr) {
+            if (!dobStr) return 0;
+            const parts = dobStr.trim().split(/[-/]/);
+            if (parts.length !== 3) return 0;
+            const day = parseInt(parts[0], 10);
+            const month = parseInt(parts[1], 10) - 1;
+            const year = parseInt(parts[2], 10);
+            const date = new Date(year, month, day);
+            return isNaN(date.getTime()) ? 0 : date.getTime();
+        }
+
+        /**
+         * Normalize dataset records and attach stable original index
+         */
+        function loadDataset(records, sourceName = 'Default Master List') {
+            state.rawData = records.map((item, idx) => ({
+                _id: idx + 1,
+                'Sl. No.': String(item['Sl. No.'] || '').trim(),
+                'Student Name': String(item['Student Name'] || '').trim(),
+                'Father Name': String(item['Father Name'] || '').trim(),
+                'PEN': String(item['PEN'] || '').trim(),
+                'DOB': String(item['DOB'] || '').trim(),
+                'Mobile': String(item['Mobile'] || '').trim(),
+                'CLASS': String(item['CLASS'] || '').trim().toUpperCase(),
+                'SEC': String(item['SEC'] || '').trim().toUpperCase()
+            }));
+
+            state.activeDatasetName = sourceName;
+            els.activeDatasetBadge.textContent = `Dataset: ${sourceName} (${state.rawData.length})`;
+
+            // Populate dynamic Class & Section dropdowns if new CSV has custom values
+            populateFilterDropdowns();
+            updateGlobalKPIs();
+            applyFiltersAndSort(true);
+        }
+
+        /**
+         * Populate Class and Section dropdown options based on loaded dataset
+         */
+        function populateFilterDropdowns() {
+            const uniqueClasses = Array.from(new Set(state.rawData.map(s => s.CLASS).filter(Boolean)))
+                .sort((a, b) => (ROMAN_ORDER[a] || 99) - (ROMAN_ORDER[b] || 99) || a.localeCompare(b));
+
+            const uniqueSecs = Array.from(new Set(state.rawData.map(s => s.SEC).filter(Boolean)))
+                .sort((a, b) => a.localeCompare(b));
+
+            const prevClass = state.selectedClass;
+            const prevSec = state.selectedSec;
+
+            els.classFilter.innerHTML = '<option value="">All Classes</option>' +
+                uniqueClasses.map(c => `<option value="${escapeHtml(c)}">Class ${escapeHtml(c)}</option>`).join('');
+
+            els.secFilter.innerHTML = '<option value="">All Sections</option>' +
+                uniqueSecs.map(s => `<option value="${escapeHtml(s)}">Section ${escapeHtml(s)}</option>`).join('');
+
+            if (uniqueClasses.includes(prevClass)) {
+                els.classFilter.value = prevClass;
+            } else {
+                state.selectedClass = '';
+            }
+
+            if (uniqueSecs.includes(prevSec)) {
+                els.secFilter.value = prevSec;
+            } else {
+                state.selectedSec = '';
+            }
+        }
+
+        /**
+         * Update Top KPI Cards (Total Students, Total Classes, Missing Mobile)
+         */
+        function updateGlobalKPIs() {
+            const total = state.rawData.length;
+            const classes = Array.from(new Set(state.rawData.map(s => s.CLASS).filter(Boolean)))
+                .sort((a, b) => (ROMAN_ORDER[a] || 99) - (ROMAN_ORDER[b] || 99) || a.localeCompare(b));
+            const missingMobileCount = state.rawData.filter(s => !s.Mobile).length;
+
+            els.kpiTotalStudents.textContent = total.toLocaleString();
+            els.kpiTotalClasses.textContent = classes.length;
+            if (classes.length > 1) {
+                els.kpiClassRange.textContent = `Classes ${classes[0]} to ${classes[classes.length - 1]}`;
+            } else if (classes.length === 1) {
+                els.kpiClassRange.textContent = `Class ${classes[0]}`;
+            } else {
+                els.kpiClassRange.textContent = 'No classes';
+            }
+            els.kpiMissingMobile.textContent = missingMobileCount.toLocaleString();
+        }
+
+        /**
+         * Filter and Sort records
+         */
+        function applyFiltersAndSort(resetPage = true) {
+            const query = state.searchQuery.trim().toLowerCase();
+            const cls = state.selectedClass;
+            const sec = state.selectedSec;
+            const missingOnly = state.missingMobileOnly;
+
+            let results = state.rawData.filter(student => {
+                if (cls && student.CLASS !== cls) return false;
+                if (sec && student.SEC !== sec) return false;
+                if (missingOnly && student.Mobile !== '') return false;
+
+                if (query) {
+                    const matchName = student['Student Name'].toLowerCase().includes(query);
+                    const matchFather = student['Father Name'].toLowerCase().includes(query);
+                    const matchPen = student['PEN'].toLowerCase().includes(query);
+                    const matchMobile = student['Mobile'].toLowerCase().includes(query);
+                    const matchDob = student['DOB'].toLowerCase().includes(query);
+                    if (!matchName && !matchFather && !matchPen && !matchMobile && !matchDob) {
+                        return false;
+                    }
+                }
+                return true;
+            });
+
+            // Apply sorting if active
+            if (state.sortField) {
+                const field = state.sortField;
+                const dir = state.sortDirection === 'asc' ? 1 : -1;
+
+                results.sort((a, b) => {
+                    if (field === 'Sl. No.') {
+                        const numA = parseInt(a['Sl. No.'], 10) || 0;
+                        const numB = parseInt(b['Sl. No.'], 10) || 0;
+                        if (numA !== numB) return (numA - numB) * dir;
+                        return a._id - b._id;
+                    }
+                    if (field === 'DOB') {
+                        const tA = parseDobToTimestamp(a.DOB);
+                        const tB = parseDobToTimestamp(b.DOB);
+                        return (tA - tB) * dir;
+                    }
+                    if (field === 'CLASS') {
+                        const cA = ROMAN_ORDER[a.CLASS] || 99;
+                        const cB = ROMAN_ORDER[b.CLASS] || 99;
+                        if (cA !== cB) return (cA - cB) * dir;
+                        return a.CLASS.localeCompare(b.CLASS) * dir;
+                    }
+                    const valA = (a[field] || '').toLowerCase();
+                    const valB = (b[field] || '').toLowerCase();
+                    return valA.localeCompare(valB) * dir;
+                });
+            }
+
+            state.filteredData = results;
+            if (resetPage) {
+                state.currentPage = 1;
+            }
+
+            // Update Filtered KPI
+            const total = state.rawData.length;
+            const filteredLen = results.length;
+            const pct = total > 0 ? Math.round((filteredLen / total) * 100) : 0;
+            els.kpiFilteredCount.textContent = filteredLen.toLocaleString();
+            els.kpiFilteredPercent.textContent = `${pct}% of ${total} records`;
+
+            renderDirectory();
+        }
+
+        /**
+         * Render Table Rows, Mobile Cards, and Pagination
+         */
+        function renderDirectory() {
+            const totalFiltered = state.filteredData.length;
+
+            if (totalFiltered === 0) {
+                els.desktopTableBody.innerHTML = '';
+                els.mobileCardsContainer.innerHTML = '';
+                els.emptyState.classList.remove('hidden');
+                els.paginationFooter.classList.add('hidden');
+                els.tableStatusText.innerHTML = `Showing <span class="text-slate-900 font-semibold">0</span> matching students`;
+                return;
+            }
+
+            els.emptyState.classList.add('hidden');
+            els.paginationFooter.classList.remove('hidden');
+
+            const isAll = state.rowsPerPage === 'all';
+            const pageSize = isAll ? totalFiltered : Number(state.rowsPerPage);
+            const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
+
+            if (state.currentPage > totalPages) {
+                state.currentPage = totalPages;
+            }
+
+            const startIdx = (state.currentPage - 1) * pageSize;
+            const endIdx = Math.min(startIdx + pageSize, totalFiltered);
+            const pageItems = state.filteredData.slice(startIdx, endIdx);
+
+            // Update status label
+            els.tableStatusText.innerHTML = `Showing <span class="text-slate-900 font-semibold">${startIdx + 1}–${endIdx}</span> of <span class="text-slate-900 font-semibold">${totalFiltered}</span> students`;
+            els.currentPageLabel.textContent = state.currentPage;
+            els.totalPagesLabel.textContent = totalPages;
+
+            // Render Desktop Rows
+            els.desktopTableBody.innerHTML = pageItems.map(student => {
+                const classStyle = CLASS_COLORS[student.CLASS] || 'bg-slate-100 text-slate-700 border-slate-200';
+                const hasMobile = Boolean(student.Mobile);
+
+                const mobileHtml = hasMobile
+                    ? `<div class="inline-flex items-center gap-1.5" onclick="event.stopPropagation()">
+                           <a href="tel:${escapeHtml(student.Mobile)}" class="font-mono text-xs sm:text-sm text-indigo-600 hover:text-indigo-800 hover:underline font-medium">${escapeHtml(student.Mobile)}</a>
+                           <button type="button" onclick="copyToClipboard('${escapeHtml(student.Mobile)}', 'Mobile')" title="Copy Mobile" class="p-1 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded transition no-print">
+                               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                           </button>
+                       </div>`
+                    : `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 border border-amber-200">Not Available</span>`;
+
+                return `
+                    <tr onclick="openStudentModal(${student._id})" class="hover:bg-indigo-50/40 cursor-pointer transition group">
+                        <td class="py-3 px-4 text-slate-500 font-mono text-xs">${escapeHtml(student['Sl. No.'])}</td>
+                        <td class="py-3 px-4 font-semibold text-slate-900 group-hover:text-indigo-700 transition">${escapeHtml(student['Student Name'])}</td>
+                        <td class="py-3 px-4 text-slate-600">${escapeHtml(student['Father Name'])}</td>
+                        <td class="py-3 px-4" onclick="event.stopPropagation()">
+                            <div class="inline-flex items-center gap-1.5 bg-slate-100/80 px-2 py-1 rounded-md border border-slate-200/70">
+                                <span class="font-mono text-xs text-slate-700 select-all">${escapeHtml(student.PEN)}</span>
+                                <button type="button" onclick="copyToClipboard('${escapeHtml(student.PEN)}', 'PEN')" title="Copy PEN" class="text-slate-400 hover:text-indigo-600 transition no-print">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+                        </td>
+                        <td class="py-3 px-4 text-slate-600 font-mono text-xs whitespace-nowrap">${escapeHtml(student.DOB)}</td>
+                        <td class="py-3 px-4 whitespace-nowrap">${mobileHtml}</td>
+                        <td class="py-3 px-4 text-center">
+                            <span class="inline-flex items-center justify-center min-w-[2.25rem] px-2 py-0.5 rounded-md text-xs font-bold border ${classStyle}">
+                                ${escapeHtml(student.CLASS)}
+                            </span>
+                        </td>
+                        <td class="py-3 px-4 text-center">
+                            <span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">
+                                ${escapeHtml(student.SEC)}
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Render Mobile Cards
+            els.mobileCardsContainer.innerHTML = pageItems.map(student => {
+                const classStyle = CLASS_COLORS[student.CLASS] || 'bg-slate-100 text-slate-700 border-slate-200';
+                const hasMobile = Boolean(student.Mobile);
+
+                return `
+                    <div onclick="openStudentModal(${student._id})" class="p-4 hover:bg-slate-50 active:bg-indigo-50/40 transition cursor-pointer space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-mono text-slate-400">#${escapeHtml(student['Sl. No.'])}</span>
+                                    <h3 class="text-sm font-bold text-slate-900">${escapeHtml(student['Student Name'])}</h3>
+                                </div>
+                                <p class="text-xs text-slate-500 mt-0.5">S/O: <span class="text-slate-700 font-medium">${escapeHtml(student['Father Name'])}</span></p>
+                            </div>
+                            <div class="flex items-center gap-1 flex-shrink-0">
+                                <span class="px-2 py-0.5 rounded-md text-xs font-bold border ${classStyle}">${escapeHtml(student.CLASS)}</span>
+                                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200">${escapeHtml(student.SEC)}</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-1 text-xs" onclick="event.stopPropagation()">
+                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100 flex items-center justify-between">
+                                <div class="truncate pr-1">
+                                    <span class="text-[10px] uppercase text-slate-400 block">PEN</span>
+                                    <span class="font-mono font-semibold text-slate-800">${escapeHtml(student.PEN)}</span>
+                                </div>
+                                <button type="button" onclick="copyToClipboard('${escapeHtml(student.PEN)}', 'PEN')" class="p-1.5 text-slate-500 hover:text-indigo-600 bg-white rounded border border-slate-200">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                </button>
+                            </div>
+
+                            <div class="bg-slate-50 p-2 rounded-lg border border-slate-100 flex items-center justify-between">
+                                <div class="truncate pr-1">
+                                    <span class="text-[10px] uppercase text-slate-400 block">Mobile</span>
+                                    ${hasMobile
+                                        ? `<a href="tel:${escapeHtml(student.Mobile)}" class="font-mono font-semibold text-indigo-600 underline">${escapeHtml(student.Mobile)}</a>`
+                                        : `<span class="text-amber-700 font-semibold">Not Available</span>`
+                                    }
+                                </div>
+                                ${hasMobile
+                                    ? `<button type="button" onclick="copyToClipboard('${escapeHtml(student.Mobile)}', 'Mobile')" class="p-1.5 text-slate-500 hover:text-indigo-600 bg-white rounded border border-slate-200">
+                                           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                       </button>`
+                                    : ''
+                                }
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">
+                            <span>DOB: <strong class="text-slate-600 font-mono">${escapeHtml(student.DOB)}</strong></span>
+                            <span class="text-indigo-600 font-medium">Tap for full profile &rarr;</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            renderPaginationControls(totalPages);
+        }
+
+        /**
+         * Render Pagination Buttons
+         */
+        function renderPaginationControls(totalPages) {
+            const cur = state.currentPage;
+            let html = '';
+
+            // Prev Button
+            html += `<button type="button" ${cur === 1 ? 'disabled' : ''} onclick="goToPage(${cur - 1})" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition">Prev</button>`;
+
+            // Page Numbers window
+            const pages = [];
+            if (totalPages <= 7) {
+                for (let i = 1; i <= totalPages; i++) pages.push(i);
+            } else {
+                pages.push(1);
+                if (cur > 3) pages.push('...');
+                const start = Math.max(2, cur - 1);
+                const end = Math.min(totalPages - 1, cur + 1);
+                for (let i = start; i <= end; i++) pages.push(i);
+                if (cur < totalPages - 2) pages.push('...');
+                pages.push(totalPages);
+            }
+
+            pages.forEach(p => {
+                if (p === '...') {
+                    html += `<span class="px-2 py-1 text-xs text-slate-400">...</span>`;
+                } else {
+                    const isActive = p === cur;
+                    html += `<button type="button" onclick="goToPage(${p})" class="min-w-[2rem] px-2.5 py-1.5 text-xs font-semibold rounded-lg border transition ${isActive ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs' : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100'}">${p}</button>`;
+                }
+            });
+
+            // Next Button
+            html += `<button type="button" ${cur === totalPages ? 'disabled' : ''} onclick="goToPage(${cur + 1})" class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none transition">Next</button>`;
+
+            els.paginationControls.innerHTML = html;
+        }
+
+        function goToPage(page) {
+            state.currentPage = page;
+            renderDirectory();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Open Student Detail Modal
+         */
+        function openStudentModal(studentId) {
+            const student = state.rawData.find(s => s._id === studentId);
+            if (!student) return;
+
+            els.modalStudentName.textContent = student['Student Name'];
+            els.modalClassBadge.textContent = `CLASS ${student.CLASS}`;
+            els.modalSecBadge.textContent = `SEC ${student.SEC}`;
+            els.modalFatherName.textContent = student['Father Name'] || 'N/A';
+            els.modalDob.textContent = student.DOB || 'N/A';
+            els.modalSlNo.textContent = student['Sl. No.'] || 'N/A';
+            els.modalGlobalIndex.textContent = `#${student._id} of ${state.rawData.length}`;
+            els.modalPen.textContent = student.PEN || 'N/A';
+
+            els.modalCopyPenBtn.onclick = () => copyToClipboard(student.PEN, 'PEN');
+
+            if (student.Mobile) {
+                els.modalMobileContainer.innerHTML = `<a href="tel:${escapeHtml(student.Mobile)}" class="text-base font-mono font-bold text-indigo-600 hover:underline">${escapeHtml(student.Mobile)}</a>`;
+                els.modalMobileActions.innerHTML = `
+                    <a href="tel:${escapeHtml(student.Mobile)}" class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 rounded-lg transition shadow-2xs">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                        <span>Call</span>
+                    </a>
+                    <button type="button" onclick="copyToClipboard('${escapeHtml(student.Mobile)}', 'Mobile')" class="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg transition shadow-2xs">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <span>Copy</span>
+                    </button>
+                `;
+            } else {
+                els.modalMobileContainer.innerHTML = `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200 mt-1">Not Available</span>`;
+                els.modalMobileActions.innerHTML = '';
+            }
+
+            els.studentModal.classList.remove('hidden');
+        }
+
+        function closeStudentModal() {
+            els.studentModal.classList.add('hidden');
+        }
+
+        /**
+         * Export Filtered Records as CSV
+         */
+        function exportFilteredCSV() {
+            if (state.filteredData.length === 0) {
+                showToast('No records to export');
+                return;
+            }
+
+            const headers = ['Sl. No.', 'Student Name', 'Father Name', 'PEN', 'DOB', 'Mobile', 'CLASS', 'SEC'];
+            const csvRows = [headers.join(',')];
+
+            state.filteredData.forEach(row => {
+                const values = headers.map(h => {
+                    const val = String(row[h] || '').replace(/"/g, '""');
+                    return `"${val}"`;
+                });
+                csvRows.push(values.join(','));
+            });
+
+            const csvString = csvRows.join('\n');
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const timestamp = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `student_directory_${timestamp}_${state.filteredData.length}_records.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            showToast(`Exported ${state.filteredData.length} records to CSV`);
+        }
+
+        /**
+         * Robust CSV Parser for Uploaded Files
+         */
+        function parseCSVText(text) {
+            const lines = text.split(/\r?\n/).filter(line => line.trim() !== '');
+            if (lines.length < 2) return [];
+
+            function splitCsvLine(line) {
+                const result = [];
+                let current = '';
+                let inQuotes = false;
+                for (let i = 0; i < line.length; i++) {
+                    const char = line[i];
+                    if (char === '"') {
+                        if (inQuotes && line[i + 1] === '"') {
+                            current += '"';
+                            i++;
+                        } else {
+                            inQuotes = !inQuotes;
+                        }
+                    } else if (char === ',' && !inQuotes) {
+                        result.push(current.trim());
+                        current = '';
+                    } else {
+                        current += char;
+                    }
+                }
+                result.push(current.trim());
+                return result;
+            }
+
+            const rawHeaders = splitCsvLine(lines[0]);
+            // Map common header variations to standard schema
+            const headerMap = rawHeaders.map(h => {
+                const norm = h.toLowerCase().replace(/[^a-z0-9]/g, '');
+                if (norm.includes('sl') || norm === 'no' || norm === 'roll') return 'Sl. No.';
+                if (norm.includes('student') || norm === 'name') return 'Student Name';
+                if (norm.includes('father')) return 'Father Name';
+                if (norm.includes('pen')) return 'PEN';
+                if (norm.includes('dob') || norm.includes('birth')) return 'DOB';
+                if (norm.includes('mobile') || norm.includes('phone') || norm.includes('contact')) return 'Mobile';
+                if (norm.includes('class') || norm === 'std') return 'CLASS';
+                if (norm.includes('sec')) return 'SEC';
+                return h;
+            });
+
+            const parsed = [];
+            for (let i = 1; i < lines.length; i++) {
+                const cols = splitCsvLine(lines[i]);
+                if (cols.length === 0) continue;
+                const obj = {};
+                headerMap.forEach((key, idx) => {
+                    obj[key] = cols[idx] !== undefined ? cols[idx] : '';
+                });
+                parsed.push(obj);
+            }
+            return parsed;
+        }
+
+        /**
+         * Reset all search & filter states
+         */
+        function resetAllFilters() {
+            state.searchQuery = '';
+            state.selectedClass = '';
+            state.selectedSec = '';
+            state.missingMobileOnly = false;
+            state.sortField = null;
+            state.sortDirection = 'asc';
+
+            els.searchInput.value = '';
+            els.clearSearchBtn.classList.add('hidden');
+            els.shortcutBadge.classList.remove('hidden');
+            els.classFilter.value = '';
+            els.secFilter.value = '';
+            els.missingMobileToggle.checked = false;
+
+            document.querySelectorAll('.sortable-th .sort-icon').forEach(icon => {
+                icon.textContent = '↕';
+                icon.classList.remove('text-indigo-600');
+                icon.classList.add('text-slate-400');
+            });
+
+            applyFiltersAndSort(true);
+            showToast('All filters reset');
+        }
+
+        /**
+         * Initialize Event Listeners
+         */
+        function initEventListeners() {
+            // Search Input
+            els.searchInput.addEventListener('input', (e) => {
+                state.searchQuery = e.target.value;
+                if (state.searchQuery.length > 0) {
+                    els.clearSearchBtn.classList.remove('hidden');
+                    els.shortcutBadge.classList.add('hidden');
+                } else {
+                    els.clearSearchBtn.classList.add('hidden');
+                    els.shortcutBadge.classList.remove('hidden');
+                }
+                applyFiltersAndSort(true);
+            });
+
+            // Clear Search Button
+            els.clearSearchBtn.addEventListener('click', () => {
+                state.searchQuery = '';
+                els.searchInput.value = '';
+                els.clearSearchBtn.classList.add('hidden');
+                els.shortcutBadge.classList.remove('hidden');
+                els.searchInput.focus();
+                applyFiltersAndSort(true);
+            });
+
+            // Keyboard shortcut '/' to focus search & 'Escape' to close modal
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '/' && document.activeElement !== els.searchInput && els.studentModal.classList.contains('hidden')) {
+                    e.preventDefault();
+                    els.searchInput.focus();
+                } else if (e.key === 'Escape') {
+                    if (!els.studentModal.classList.contains('hidden')) {
+                        closeStudentModal();
+                    }
+                }
+            });
+
+            // Dropdown Filters
+            els.classFilter.addEventListener('change', (e) => {
+                state.selectedClass = e.target.value;
+                applyFiltersAndSort(true);
+            });
+
+            els.secFilter.addEventListener('change', (e) => {
+                state.selectedSec = e.target.value;
+                applyFiltersAndSort(true);
+            });
+
+            els.rowsPerPage.addEventListener('change', (e) => {
+                state.rowsPerPage = e.target.value;
+                state.currentPage = 1;
+                renderDirectory();
+            });
+
+            // Missing Mobile Toggle
+            els.missingMobileToggle.addEventListener('change', (e) => {
+                state.missingMobileOnly = e.target.checked;
+                applyFiltersAndSort(true);
+            });
+
+            // Reset Buttons
+            els.resetFiltersBtn.addEventListener('click', resetAllFilters);
+            els.emptyResetBtn.addEventListener('click', resetAllFilters);
+
+            // Sortable Table Headers
+            document.querySelectorAll('.sortable-th').forEach(th => {
+                th.addEventListener('click', () => {
+                    const field = th.getAttribute('data-sort');
+                    if (state.sortField === field) {
+                        state.sortDirection = state.sortDirection === 'asc' ? 'desc' : 'asc';
+                    } else {
+                        state.sortField = field;
+                        state.sortDirection = 'asc';
+                    }
+
+                    // Update visual sort icons
+                    document.querySelectorAll('.sortable-th .sort-icon').forEach(icon => {
+                        icon.textContent = '↕';
+                        icon.classList.remove('text-indigo-600');
+                        icon.classList.add('text-slate-400');
+                    });
+                    const activeIcon = th.querySelector('.sort-icon');
+                    activeIcon.textContent = state.sortDirection === 'asc' ? '↑' : '↓';
+                    activeIcon.classList.remove('text-slate-400');
+                    activeIcon.classList.add('text-indigo-600');
+
+                    applyFiltersAndSort(false);
+                });
+            });
+
+            // Export CSV
+            els.exportCsvBtn.addEventListener('click', exportFilteredCSV);
+
+            // Upload CSV
+            els.csvUploadInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    try {
+                        const records = parseCSVText(event.target.result);
+                        if (records.length === 0) {
+                            showToast('CSV file is empty or invalid');
+                            return;
+                        }
+                        resetAllFilters();
+                        loadDataset(records, file.name);
+                        showToast(`Loaded ${records.length} records from ${file.name}`);
+                    } catch (err) {
+                        console.error(err);
+                        showToast('Failed to parse CSV file');
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+
+            // Print Button
+            els.printBtn.addEventListener('click', () => {
+                window.print();
+            });
+
+            // Modal Close Listeners
+            els.closeModalBtn.addEventListener('click', closeStudentModal);
+            els.modalDoneBtn.addEventListener('click', closeStudentModal);
+            els.modalBackdrop.addEventListener('click', closeStudentModal);
+        }
+
+        // Boot Application
+        window.addEventListener('DOMContentLoaded', () => {
+            initEventListeners();
+            loadDataset(STUDENT_DATA, 'Default Master List');
+        });
+    </script>
+</body>
+</html>
